@@ -1,6 +1,6 @@
 [submodule "va"]
 	path = va
-	url = https://github.com/Tom-Rfid/OpenVALive_CORE
+	url = https://github.com/osmaav/OpenVALive_CORE
 	branch = dev
 [submodule "recovery"]
 	path = recovery
