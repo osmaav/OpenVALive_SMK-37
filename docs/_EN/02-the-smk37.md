@@ -4,9 +4,9 @@ OpenVALive runs on the **M-VAVE SMK-37 Elite and Pro** keyboards: the same app a
 CAPTURE, scenes, Morph, macros, perform effects, Creative Engine), with what the SMK-37 adds: 37 keys, 16
 pressure-sensitive RGB pads, 4 faders, the wheels, a pedal, a MASTER encoder and a **MIDI OUT jack**.
 
-**Status (17 November 2026)**: CI builds the firmware for the Elite and the Pro. The app is tested on a computer
-with a fake SDK and a fake panel (47 checks: keys, pads, faders, wheels, pedal, buttons, MIDI, saving). **Nothing
-has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the test plan below.
+**Status (4 December 2026)**: CI builds the firmware for the Elite and the Pro. The app is tested on a computer
+with a fake SDK and a fake panel (139 checks: keys, pads, faders, wheels, pedal, buttons, MIDI, saving, DX7 `.syx`
+presets). **Nothing has run on a real SMK-37 yet**: the first test is on the owner's Elite, with the test plan below.
 
 ## Before installing
 
@@ -100,6 +100,7 @@ answers any more, M-VAVE's web workbench can reinstall a firmware from update mo
 | HOME, SAVE, ARP, GLO, PLAY, REC, EDIT | as on the FM-1 ([05](https://github.com/Tom-Rfid/OpenVALive_FM-1/blob/dev/docs/_EN/05-using-the-fm1.md)) |
 | **Bluetooth** | tapped: TAP tempo; **held half a second: MAP CONTROL** |
 | **MIDI OUT** (TRS jack) | clock, START/STOP and notes: everything that goes out over USB goes out there too |
+| **MIDI in** (USB) | notes play the selected track; a **Yamaha DX7 single voice `.syx` preset** becomes its sound and is kept as a USER sound ([DX7 .syx presets](#dx7-syx-presets)) |
 
 ### MAP CONTROL and OPTION CONTROL: the pages, what the faders, the wheels and the knobs do
 
@@ -135,6 +136,31 @@ loops and not recorded (PRESETS picks it among the synth sounds). Tap **ARP** fo
 DOWN, UP/DOWN, RANDOM, OFF. With A selected, the perform effects, CLEAR and the Creative Engine act on every track (no
 UNDO / REDO on A: it is live only); with a track selected, on that track only. SELECT + 5th pad mutes the four tracks (A plays on) and lets A
 go; SELECT + 6th pad is CLEAR. A loop let go plays to the end of its slice, then the music is back in time.
+
+## DX7 .syx presets
+
+Send the keyboard a **Yamaha DX7 single voice** over **USB MIDI** — any SysEx sender, or a `.syx` file holding one
+voice (`F0 43 0n 00 01 1B … F7`, 163 bytes) — and the selected track **T1–T4** takes it as a VA sound. The voice is
+read as a two operator FM pair: the two loudest operators are the carrier and the modulator, the modulator's level
+opens the filter and its frequency ratio tunes OSC2, the modulator's detune is the fine tune, the two envelopes and
+the LFOs follow the voice's, the feedback is the resonance. Both oscillators are triangles, the closest the VA has to
+an operator's sine. It is an interpretation, not a conversion: the VA is not an FM engine. The pitch EG, the transpose,
+the algorithm number and the operators' break points and curves are dropped (the VA has no such parameters), and
+chorus, delay and phaser stay off.
+
+The voice is kept at once as a **USER sound** (the flash, one short silence) and the track plays it: the first free
+USER slot, or the imported sound the track already plays, so sending a preset again after editing it on the computer
+replaces it instead of filling the eight. **SOUND EDIT** (SHIFT + SELECT) then edits it like any sound, and **SAVE + a
+key** stores it again (keys 9–16: another slot). The screen says `DX7 USER n` with the DX7's name; the slot itself
+shows `-- NA --` for its origin (the DX7's name has nowhere to live in a USER sound).
+
+- **One voice per message**: a 32 voice bank (`F0 43 0n 09 20 00 … F7`) is refused (`DX7 .SYX — ONE VOICE AT A
+  TIME`). A file of several single-voice messages gives one voice every ~150 ms (the parameters go to the sound a few
+  at a time): let the sender leave that much between them, or the next voice is dropped.
+- The same voice twice within a second is taken once (the SDK may hand the same bytes over twice).
+- A **drum track** takes a synth sound first (INIT), then the voice.
+- Tested on a computer only (host test, `fm1-base` and `smk37_open`): the way the SDK hands SysEx over is not tried on
+  hardware yet.
 
 ## Syncing the Roland T-8
 

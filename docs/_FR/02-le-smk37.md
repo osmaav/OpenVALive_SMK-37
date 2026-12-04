@@ -4,10 +4,10 @@ OpenVALive tourne sur les claviers **M-VAVE SMK-37 Elite et Pro** : la même app
 CAPTURE, scènes, Morph, macros, effets de jeu, Creative Engine), avec ce que le SMK-37 a en plus : 37 touches, 16
 pads RVB sensibles à la pression, 4 faders, les molettes, une pédale, un encodeur MASTER et une **prise MIDI OUT**.
 
-**État (17 novembre 2026)** : le firmware est compilé par la CI pour l'Elite et le Pro. L'appli est testée sur
-l'ordinateur avec un faux SDK et un faux panneau (47 vérifications : touches, pads, faders, molettes, pédale,
-boutons, MIDI, sauvegarde). **Rien n'a encore tourné sur un vrai SMK-37** : le premier essai est sur l'Elite du
-propriétaire, avec le plan de test plus bas.
+**État (4 décembre 2026)** : le firmware est compilé par la CI pour l'Elite et le Pro. L'appli est testée sur
+l'ordinateur avec un faux SDK et un faux panneau (139 vérifications : touches, pads, faders, molettes, pédale,
+boutons, MIDI, sauvegarde, presets `.syx` DX7). **Rien n'a encore tourné sur un vrai SMK-37** : le premier essai est
+sur l'Elite du propriétaire, avec le plan de test plus bas.
 
 ## Avant d'installer
 
@@ -102,6 +102,7 @@ Si plus rien ne répond, l'atelier web de M-VAVE sait réinstaller un firmware d
 | HOME, SAVE, ARP, GLO, PLAY, REC, EDIT | comme sur le FM-1 ([05](https://github.com/Tom-Rfid/OpenVALive_FM-1/blob/dev/docs/_FR/05-utilisation-fm1.md)) |
 | **Bluetooth** | tapé : TAP tempo ; **tenu une demi-seconde : MAP CONTROL** |
 | **MIDI OUT** (prise TRS) | horloge, START/STOP et notes : tout ce qui sort en USB sort aussi là |
+| **MIDI in** (USB) | les notes jouent la piste sélectionnée ; un **preset `.syx` Yamaha DX7 (une voix)** devient son son et est gardé en son USER ([Presets .syx DX7](#presets-syx-dx7)) |
 
 ### MAP CONTROL et OPTION CONTROL : les pages, ce que font les faders, les molettes et les boutons
 
@@ -140,6 +141,33 @@ pour un arpège des touches tenues : UP, DOWN, UP/DOWN, RANDOM, OFF. Avec A sél
 et le Creative Engine agissent sur toutes les pistes (pas d'UNDO / REDO sur A : que du live) ; avec une piste sélectionnée, sur elle seule.
 SELECT + 5e pad coupe les quatre pistes (A continue) et quitte A ; SELECT + 6e pad = CLEAR. Une boucle relâchée joue
 jusqu'à la fin de sa tranche, puis la musique reprend en rythme.
+
+## Presets .syx DX7
+
+Envoie au clavier une **voix DX7 de Yamaha** en **USB MIDI** — n'importe quel utilitaire SysEx, ou un fichier `.syx`
+d'une voix (`F0 43 0n 00 01 1B … F7`, 163 octets) — et la piste sélectionnée **T1–T4** la prend comme son VA. La voix
+est lue comme une paire FM à deux opérateurs : les deux opérateurs les plus forts sont la porteuse et le modulateur, le
+niveau du modulateur ouvre le filtre et son rapport de fréquence accorde OSC2, son désaccord fin donne l'accord fin,
+les deux enveloppes et les LFO suivent ceux de la voix, le feedback est la résonance. Les deux oscillateurs sont des
+triangles, ce que le VA a de plus proche du sinus d'un opérateur. C'est une interprétation, pas une conversion : le VA
+n'est pas un moteur FM. L'enveloppe de hauteur, la transposition, le numéro d'algorithme et les points de rupture et
+courbes des opérateurs sont abandonnés (le VA n'a pas ces paramètres), et chorus, delay et phaser restent éteints.
+
+La voix est gardée tout de suite en **son USER** (la flash, un court silence) et la piste la joue : le premier
+emplacement USER libre, ou le son importé que la piste joue déjà, pour qu'un preset renvoyé après l'avoir modifié sur
+l'ordinateur le remplace au lieu de remplir les huit. **SOUND EDIT** (SHIFT + SELECT) le modifie ensuite comme
+n'importe quel son, et **SAVE + une touche** le range à nouveau (touches 9–16 : un autre emplacement). L'écran dit
+`DX7 USER n` avec le nom DX7 ; l'emplacement, lui, affiche `-- NA --` comme origine (le nom DX7 n'a pas de place dans
+un son USER).
+
+- **Une voix par message** : une banque de 32 voix (`F0 43 0n 09 20 00 … F7`) est refusée (`DX7 .SYX — ONE VOICE AT A
+  TIME`). Un fichier de plusieurs messages d'une voix en donne une toutes les ~150 ms (les paramètres vont au son
+  quelques-uns à la fois) : laisse ce délai à l'expéditeur, sinon la voix suivante est perdue.
+- La même voix deux fois en moins d'une seconde n'est prise qu'une fois (le SDK peut livrer deux fois les mêmes
+  octets).
+- Une **piste de batterie** prend d'abord un son de synthé (INIT), puis la voix.
+- Testé sur ordinateur seulement (test hôte, `fm1-base` et `smk37_open`) : la façon dont le SDK livre le SysEx n'est pas
+  encore essayée sur le matériel.
 
 ## Synchroniser la Roland T-8
 

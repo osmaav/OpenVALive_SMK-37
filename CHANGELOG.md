@@ -1,5 +1,17 @@
 # Changelog
 
+# Unreleased — 4 December 2026 (branch `edit-preset`)
+
+- **DX7 `.syx` presets**: a Yamaha DX7 single voice dump sent over USB MIDI (`F0 43 0n 00 01 1B … F7`) becomes a VA
+  sound on the selected track, kept at once as a **USER sound**; SOUND EDIT then edits it and SAVE + a key stores it
+  again. The preset is read as a two operator FM pair: the two loudest operators are the carrier and the modulator,
+  the modulator's level opens the filter and its ratio tunes OSC2, the envelopes and the LFOs follow the voice's.
+  32 voice banks are refused (one voice at a time). New: `targets/smk37/dx7_syx.c` (the SysEx reader, no engine in
+  it), `dx7_va_map.c` (the VA mapping, after the app so the DSP's fixed sample rate is kept).
+- Host test: 139 checks (a `.syx` voice cut anywhere, its name, the mapping on the track, the USER sound in the
+  flash, editing it, the same voice twice, a bank refused, another SysEx left alone), with fm1-base and smk37_open on
+  the PC. Not on a real SMK-37 yet, and the MIDI delivery of SysEx is the SDK's: check it on hardware.
+
 # v0.1.2 — 27 November 2026
 
 - The package identity is now `SMK-37 Elite_037` / `SMK-37 Pro_037`: the model and The Firmware Hub's number, three

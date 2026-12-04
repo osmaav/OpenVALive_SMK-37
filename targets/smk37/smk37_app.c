@@ -41,6 +41,9 @@ static int32_t smk_screen_key(uint32_t i);
 
 #include "app.h"
 
+/* Yamaha DX7 .syx presets, read on the MIDI input (dx7_syx.h): one translation unit here, as gfx.c */
+#include "dx7_syx.c"
+
 /* The screen: fm1-base's gfx.c draws byte-swapped pixels into a canvas, sent here in one go. */
 static void lcd_sync(void) {}
 /* The scanner's queue holds 256 events and the buttons are read when it is read: a long screen frame lost button
@@ -179,9 +182,35 @@ static uint32_t midi_length(uint32_t status)
     return 3;
 }
 
+/* --- .syx presets: the reader runs here (the SDK's routing task), the UI imports the voice (dx7_tick, below) --- */
+
+static dx7_syx_t dx7_reader;
+static dx7_voice_t dx7_voice;                   /* the last whole voice, for the UI thread */
+static volatile uint8_t dx7_voice_ready;
+static volatile uint8_t dx7_bank_seen;          /* a 32-voice bank went by: the UI says so */
+
+static void dx7_bytes(const uint8_t *m, unsigned n)
+{
+    int what = dx7_syx_feed(&dx7_reader, m, n);
+    if (what == DX7_SYX_VOICE) {
+        for (unsigned i = 0; i < DX7_VOICE_BYTES; i++) {
+            dx7_voice.data[i] = dx7_reader.voice.data[i];
+        }
+        __asm__ volatile("" ::: "memory");
+        dx7_voice_ready = 1;
+    } else if (what == DX7_SYX_BANK) {
+        dx7_bank_seen = 1;
+    }
+}
+
+void smk_app_sysex(const uint8_t *m, unsigned n) { dx7_bytes(m, n); }   /* fm1_app_sysex: the SDK's own hook */
+
 void smk_app_midi_in(unsigned source, const uint8_t *m, unsigned n)
 {
-    if (!m || !n || n > 3 || m[0] < 0x80u)
+    if (!m || !n)
+        return;
+    dx7_bytes(m, n);                            /* a .syx preset comes in any length and any framing */
+    if (n > 3 || m[0] < 0x80u)
         return;
     uint32_t h = midi_in_head;
     if (h - midi_in_tail >= MIDI_RING)
@@ -358,6 +387,112 @@ static int smk_pad_map(void);
 /* ------------------------------------------------------------------ the app (OpenVALive CORE) */
 
 #include "../../va/app/openvalive_app.c"
+
+/* the DX7 voice as a VA sound (dx7_va_map.h): after the app, whose config the engine headers need */
+#include "dx7_va_map.c"
+
+/* --- .syx presets: a DX7 voice the MIDI input read is loaded into the selected track, then kept as a USER sound ---
+ *
+ * The parameters go through the app's event queue a few at a time (the queue holds 64), and once every one is in,
+ * the sound is kept as a USER sound exactly as SAVE + a key does it. From there SOUND EDIT edits it and SAVE +
+ * a key stores it again, so an imported preset is edited like any other.
+ *
+ * The DX7's name has nowhere to live in a USER sound (the slot shows the factory sound it came from, "-- NA --"
+ * here): it is shown on the screen when the voice arrives. */
+
+#define DX7_PARAMS_PER_FRAME 8u
+
+static struct {
+    uint8_t active;                             /* 1: a voice is going in */
+    uint8_t next;                               /* the next parameter to send */
+    uint8_t track;                              /* the track it goes to (mirror.track: 0..3) */
+    uint8_t slot;                               /* the USER sound it is kept as (OLS_USER_SOUNDS: none free) */
+    dx7_voice_t voice;
+} dx7_load;
+static uint32_t dx7_last_hash, dx7_last_ms;      /* (the same voice twice in a moment: once) */
+
+static uint32_t dx7_hash(const dx7_voice_t *v)
+{
+    uint32_t h = 2166136261u;
+    for (unsigned i = 0; i < DX7_VOICE_BYTES; i++) {
+        h = (h ^ v->data[i]) * 16777619u;
+    }
+    return h;
+}
+
+/* Where the voice is kept: over the imported sound the track plays (it came from nowhere: it is being replaced),
+ * else the first free USER sound; -1 when all eight hold something. */
+static int dx7_slot_for_track(uint8_t t)
+{
+    if (set.preset[t] >= OLS_SOUND_FIRST_USER) {
+        int u = (set.preset[t] - OLS_SOUND_FIRST_USER) % OLS_USER_SOUNDS;
+        if (user_sounds[u].valid && set.user_from[u] == USER_FROM_NONE) {
+            return u;
+        }
+    }
+    for (int u = 0; u < OLS_USER_SOUNDS; u++) {
+        if (!user_sounds[u].valid) {
+            return u;
+        }
+    }
+    return -1;
+}
+
+static void dx7_tick(void)
+{
+    if (dx7_bank_seen) {
+        dx7_bank_seen = 0;
+        app_say("DX7 .SYX", "ONE VOICE AT A TIME");
+    }
+    if (!dx7_load.active && dx7_voice_ready) {
+        dx7_voice_ready = 0;
+        for (unsigned i = 0; i < DX7_VOICE_BYTES; i++) {
+            dx7_load.voice.data[i] = dx7_voice.data[i];
+        }
+        uint32_t hash = dx7_hash(&dx7_load.voice);
+        uint32_t now = plat_ms();
+        if (hash != dx7_last_hash || now - dx7_last_ms >= 1200u) {   /* (the SDK may hand the same bytes twice) */
+            dx7_last_hash = hash;
+            dx7_last_ms = now;
+            uint8_t t = mirror.track;
+            if (live.track[t].kind != OLS_KIND_VA) {
+                send_preset(t, VA_PRESET_INIT);          /* a drum track: a synth sound first, the parameters follow */
+            }
+            int slot = dx7_slot_for_track(t);
+            dx7_load.slot = (uint8_t)(slot < 0 ? (int)OLS_USER_SOUNDS : slot);
+            dx7_load.track = t;
+            dx7_load.next = 0;
+            dx7_load.active = 1;
+        }
+    }
+    if (!dx7_load.active) {
+        return;
+    }
+    uint8_t t = dx7_load.track;
+    for (unsigned k = 0; k < DX7_PARAMS_PER_FRAME && dx7_load.next < VA_P_COUNT; k++) {
+        uint16_t id = dx7_load.next++;
+        send_param(t, id, dx7_syx_param(&dx7_load.voice, id));
+    }
+    if (dx7_load.next < VA_P_COUNT) {
+        return;
+    }
+    char name[DX7_NAME_BYTES + 1];
+    dx7_syx_name(&dx7_load.voice, name);
+    if (dx7_load.slot < OLS_USER_SOUNDS) {
+        uint8_t u = dx7_load.slot;
+        set.user_from[u] = USER_FROM_NONE;           /* not a factory sound: the slot shows "-- NA --" */
+        push_event(EV_PRESET, t, u, 1, 0, (float)set.octave[t]);   /* b = 1: keep the track's sound as USER u */
+        set.preset[t] = (uint8_t)(OLS_SOUND_FIRST_USER + u);
+        mark_dirty();
+        settings_save_start();                       /* kept in the flash at once (one short clean silence) */
+        char line[16] = "DX7 USER ";
+        int_text(u + 1, line + 9);
+        app_say(line, name);
+    } else {
+        app_say("DX7 NOT KEPT", "USER SOUNDS FULL");
+    }
+    dx7_load.active = 0;
+}
 
 /* ------------------------------------------------------------------ what the SMK-37 adds */
 
@@ -1611,6 +1746,7 @@ void smk_app_poll(void)
     }
     if (now - smk.last_frame >= 16u) {          /* ~60 frames a second, input in between */
         smk.last_frame = now;
+        dx7_tick();                             /* a .syx preset waiting, or its parameters going in */
         app_frame();
         update_lights();
     } else {

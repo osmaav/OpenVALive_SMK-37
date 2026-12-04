@@ -9,7 +9,7 @@ this repository holds the SMK-37 target only. The FM-1 is OpenVALive_FM-1.
 ```bash
 git clone --recursive https://github.com/Tom-Rfid/OpenVALive_SMK-37   # or: sh scripts/va.sh init
 git clone https://github.com/m-vave/smk37_open ~/smk37_open && git -C ~/smk37_open checkout $(cat targets/smk37/SMK37_OPEN_COMMIT)
-FM1_BASE=~/fm1-base SMK37_OPEN=~/smk37_open sh tests/run_tests.sh    # VA tests + SMK-37 host test (47 checks)
+FM1_BASE=~/fm1-base SMK37_OPEN=~/smk37_open sh tests/run_tests.sh    # VA tests + SMK-37 host test (139 checks)
 python3 targets/smk37/build.py --model elite --smk37-open ~/smk37_open --fm1-base ~/fm1-base   # needs JIELI_TOOLCHAIN
 sh scripts/va.sh status | tags | update [BRANCH] | use REF | reset  # the va/ submodule (va.ps1 on Windows)
 ```

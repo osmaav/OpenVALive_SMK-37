@@ -4,6 +4,7 @@
  * what the flash keeps. Built and run by tests/run_tests.sh (needs smk37_open's headers and fm1-base). */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "../smk37_app.c"
 
 /* ------------------------------------------------------------ fake SDK */
@@ -109,6 +110,67 @@ static void run_ms(uint32_t ms)
 }
 static void ev(unsigned kind, unsigned id, int value) { smk_input_event(kind, id, value); run_ms(20); }
 static void tap(unsigned kind, unsigned id) { ev(kind, id, kind == SMK_BUTTON ? 1 : 100); ev(kind, id, 0); }
+
+/* ------------------------------------------------------------ a DX7 .syx preset */
+
+/* a voice: OP1 is the carrier (level 99), OP2 the modulator (level 70, ratio 2, detune +2) */
+static void dx7_voice_bytes(uint8_t v[DX7_VOICE_BYTES])
+{
+    for (unsigned i = 0; i < DX7_VOICE_BYTES; i++)
+        v[i] = 0;
+    v[0] = 95; v[1] = 60; v[3] = 30;            /* OP1: R1..R4 */
+    v[4] = 99; v[5] = 70;                       /* OP1: L1, L2 (the sustain level) */
+    v[17] = 99;                                 /* OP1: output level */
+    v[21] = 40;                                 /* OP2: R1 */
+    v[21 + 4] = 99; v[21 + 5] = 50;             /* OP2: L1, L2 */
+    v[21 + 14] = 9;                             /* OP2: detune +2 */
+    v[21 + 17] = 70;                            /* OP2: output level (the brightness) */
+    v[21 + 19] = 2;                             /* OP2: coarse ratio 2 */
+    v[135] = 4;                                 /* feedback */
+    v[137] = 45;                                /* LFO speed */
+    v[139] = 30; v[143] = 3;                    /* LFO pitch depth, sensitivity */
+    v[140] = 20;                                /* LFO amp depth */
+    v[141] = 1; v[142] = 4;                     /* LFO key sync, sine */
+    static const char name[] = "TESTVOICE";
+    for (unsigned i = 0; i < DX7_NAME_BYTES; i++)
+        v[145 + i] = (uint8_t)name[i];          /* (the rest of the name stays its spaces) */
+}
+
+/* the SysEx message around it: format 0x01 one voice, 0x09 a 32-voice bank */
+static unsigned dx7_dump(uint8_t *out, const uint8_t v[DX7_VOICE_BYTES], uint8_t format)
+{
+    unsigned n = 0;
+    out[n++] = 0xF0;
+    out[n++] = 0x43;
+    out[n++] = 0x00;
+    out[n++] = 0x00;
+    out[n++] = format;
+    out[n++] = format == 0x01 ? 0x1B : 0x20;
+    if (format == 0x01) {
+        for (unsigned i = 0; i < DX7_VOICE_BYTES; i++)
+            out[n++] = v[i];
+    } else {
+        out[n++] = 0x00;                        /* (enough of the bank to see it refused) */
+    }
+    out[n++] = 0xF7;
+    return n;
+}
+
+/* bytes in, as USB-MIDI hands them over: three at a time, the framing cut anywhere */
+static void midi_bytes(const uint8_t *m, unsigned n)
+{
+    for (unsigned i = 0; i < n; i += 3)
+        smk_app_midi_in(FM1_MIDI_USB, m + i, n - i < 3u ? n - i : 3u);
+}
+
+/* the USER sounds kept */
+static int users_kept(void)
+{
+    int n = 0;
+    for (int u = 0; u < OLS_USER_SOUNDS; u++)
+        n += user_sounds[u].valid != 0u;
+    return n;
+}
 
 static int midi_has(unsigned port, uint8_t status)
 {
@@ -614,6 +676,72 @@ int main(void)
     CHECK(voices_sounding() > 0, "USB MIDI in plays");
     uint8_t off[3] = {0x80, 60, 0};
     smk_app_midi_in(FM1_MIDI_USB, off, 3);
+
+    /* a .syx preset over MIDI: a DX7 single voice becomes a VA sound, kept as a USER sound */
+    {
+        dx7_syx_t reader;
+        uint8_t voice[DX7_VOICE_BYTES], dump[200];
+        char name[DX7_NAME_BYTES + 1];
+        dx7_voice_bytes(voice);
+        unsigned n = dx7_dump(dump, voice, 0x01);
+
+        /* the reader alone: the message split anywhere gives one whole voice and its name */
+        dx7_syx_init(&reader);
+        CHECK(dx7_syx_feed(&reader, dump, 4) == DX7_SYX_NONE, "the .syx reader waits for the voice");
+        CHECK(dx7_syx_feed(&reader, dump + 4, n - 4) == DX7_SYX_VOICE, "...then gives it whole");
+        dx7_syx_name(&reader.voice, name);
+        CHECK(strcmp(name, "TESTVOICE") == 0, "the DX7 name comes out, its padding gone");
+        dx7_syx_init(&reader);
+        CHECK(dx7_syx_feed(&reader, dump, 16) == DX7_SYX_NONE, "a voice cut short is not one");
+        uint8_t end = 0xF7;
+        CHECK(dx7_syx_feed(&reader, &end, 1) == DX7_SYX_NONE, "...ended early, it gives nothing");
+
+        uint8_t t = mirror.track;
+        int before = users_kept(), users;
+        midi_bytes(dump, n);
+        run_ms(300);                                    /* the parameters go in a few a frame */
+        users = users_kept();
+        CHECK(users == before + 1, "a DX7 .syx voice arrives and is kept as a USER sound");
+        CHECK(live.track[t].kind == OLS_KIND_VA && va[t].p[VA_P_CUTOFF] > 0.0f, "...on the selected track");
+        CHECK(set.preset[t] >= OLS_SOUND_FIRST_USER, "...which now plays it");
+        int u = (set.preset[t] - OLS_SOUND_FIRST_USER) % OLS_USER_SOUNDS;
+        float want = dx7_syx_param((const dx7_voice_t *)(const void *)voice, VA_P_CUTOFF);
+        CHECK(va[t].p[VA_P_CUTOFF] > want - 0.02f && va[t].p[VA_P_CUTOFF] < want + 0.02f,
+              "the modulator's level opens the filter");
+        CHECK(va[t].p[VA_P_A_SUSTAIN] > 0.65f && va[t].p[VA_P_A_SUSTAIN] < 0.75f,
+              "the carrier's envelope is the amplifier's");
+        CHECK(va[t].p[VA_P_OSC2_COARSE] > 0.74f && va[t].p[VA_P_OSC2_COARSE] < 0.76f,
+              "the modulator's ratio (+12 semitones) is OSC2's coarse tune");
+        ols_user_sound_t kept[OLS_USER_SOUNDS];
+        CHECK(plat_store_load(OBJ_USER_SOUNDS, kept, sizeof kept) == (int)sizeof kept && kept[u].valid,
+              "the import is in the flash at once");
+
+        /* editing it: a parameter changed, SAVE + a key stores it again */
+        send_param(t, VA_P_CUTOFF, 0.9f);
+        run_ms(30);
+        save_layer_key((int)OLS_USER_SOUNDS + u);
+        run_ms(30);
+        CHECK(user_sounds[u].v[VA_P_CUTOFF] > 58000u, "an imported sound is edited and stored again");
+
+        /* the same voice twice in a moment is kept once (the SDK may hand the same bytes over twice) */
+        midi_bytes(dump, n);
+        run_ms(300);
+        int again = users_kept();
+        CHECK(again == users, "the same voice in a moment is not kept twice");
+
+        /* a 32-voice bank, then any other SysEx: refused, nothing kept */
+        uint8_t bank[16];
+        unsigned bn = dx7_dump(bank, voice, 0x09);
+        midi_bytes(bank, bn);
+        run_ms(200);
+        int after_bank = users_kept();
+        CHECK(after_bank == again, "a 32-voice bank is refused (one voice at a time)");
+        uint8_t other[5] = { 0xF0, 0x7D, 0x01, 0x02, 0xF7 };
+        midi_bytes(other, sizeof other);
+        run_ms(100);
+        int after_other = users_kept();
+        CHECK(after_other == after_bank, "another SysEx message is left alone");
+    }
 
     /* SAVE: the whole set in the flash, two copies, read back */
     int writes = flash_writes;

@@ -42,4 +42,5 @@ void smk_input_panic(void);                  /* the scanner lost events: everyth
 void smk_app_boot(void);                     /* once, before the first poll */
 void smk_app_poll(void);                     /* the control task's loop */
 void smk_app_midi_in(unsigned source, const uint8_t *m, unsigned n);   /* routing task */
+void smk_app_sysex(const uint8_t *m, unsigned n);                       /* routing task: the SDK's SysEx hook */
 void smk_app_midi_flush(void);               /* send what the audio and the UI queued (control task) */

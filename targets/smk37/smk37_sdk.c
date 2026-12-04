@@ -20,7 +20,8 @@ void fm1_app_midi_received(unsigned source, const uint8_t *message, size_t bytes
 {
     smk_app_midi_in(source, message, (unsigned)bytes);
 }
-void fm1_app_sysex(const uint8_t *message, size_t bytes) { (void)message; (void)bytes; }   /* updates: the SDK's */
+/* SysEx: a Yamaha DX7 single voice becomes a sound (smk37_app.c); the firmware update never comes through here */
+void fm1_app_sysex(const uint8_t *message, size_t bytes) { smk_app_sysex(message, (unsigned)bytes); }
 void groove_midi_init(void) {}
 void groove_midi_poll(void) { smk_app_midi_flush(); }
 void groove_midi_panic(void) {}

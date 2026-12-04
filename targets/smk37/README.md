@@ -4,7 +4,7 @@
 [`smk37_open`](https://github.com/m-vave/smk37_open). The app and the synth ([OpenVALive CORE](https://github.com/Tom-Rfid/OpenVALive_CORE),
 MIT, the `va/` submodule) are used as they are; fm1-base's files (MPL-2.0) keep their licence.
 
-**Status: builds in CI (Elite and Pro), host-tested (47 checks), not yet run on hardware.** User guide and test
+**Status: builds in CI (Elite and Pro), host-tested (139 checks), not yet run on hardware.** User guide and test
 plan: [docs/_EN/02-the-smk37.md](../../docs/_EN/02-the-smk37.md) · [docs/_FR/02-le-smk37.md](../../docs/_FR/02-le-smk37.md).
 
 ## How it is put together
@@ -40,6 +40,7 @@ The app needs two hooks only: `ols_config.h` lets a target set the sample rate, 
 | MIDI OUT | everything sent over USB also goes to the TRS jack (clock + transport for a T-8) |
 | CONTROL MAP | 10 slots (K1–K4, 4 faders, 2 wheels) in the shared `va/app/src/control_map.c` (MIT) |
 | storage | 5 objects (no FM-1 panel object), 2 copies each (A/B, CRC, written head last), in Open's project slots 6–16 |
+| .syx presets | a Yamaha DX7 single voice over USB MIDI becomes a VA sound, kept as a USER sound (`dx7_syx.c` reads the message, `dx7_va_map.c` maps it; no CORE change) |
 
 ## Memory
 
