@@ -11,6 +11,9 @@
 - Host test: 139 checks (a `.syx` voice cut anywhere, its name, the mapping on the track, the USER sound in the
   flash, editing it, the same voice twice, a bank refused, another SysEx left alone), with fm1-base and smk37_open on
   the PC. Not on a real SMK-37 yet, and the MIDI delivery of SysEx is the SDK's: check it on hardware.
+- Each track's delay is 24 samples shorter (376 off 16 384; only delay times past ~0.36 s clamp): the reader's buffers
+  had taken the SDK's heap to 57 612 B, under the 57 800 `build.py` needs. Built for both models locally with the JieLi
+  toolchain: app image 312 084 / 453 921 bytes, flash 331 776 B, heap 57 804 B.
 
 # v0.1.2 — 27 November 2026
 

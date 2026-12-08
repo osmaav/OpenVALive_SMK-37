@@ -14,7 +14,7 @@ host test (139 checks); not yet run on a real SMK-37.**
 | The app on the SDK: keys (factory velocity), pads PERFORM / PLAY with pressure, faders (levels / macros / USER), wheels via the CONTROL MAP, pedal, MASTER, MIDI OUT (T-8), storage A/B in Open's project slots | host test with a fake SDK and panel (139 checks) |
 | **DX7 `.syx` presets**: a single voice over USB MIDI becomes a VA sound on the selected track, kept as a USER sound (edited by SOUND EDIT, stored again by SAVE + a key); 32 voice banks refused | host test (the reader, the mapping, the USER sound in the flash, editing it, a bank refused); the SDK's SysEx delivery not tried on hardware |
 | Firmware packages for the Elite and the Pro, byte-identical package writer to M-VAVE's `Package.cs` | CI (monorepo, 17 Nov); mono check of the writer |
-| Memory: app image 442 692 / 453 921 bytes, heap 55 564 bytes (≥ 49 152) | CI build |
+| Memory: app image 312 084 / 453 921 bytes, flash 331 776 B (0x51000), heap 57 804 B | local build, JieLi toolchain (8 Dec 2026) |
 | `va/` submodule and `scripts/va.sh` / `va.ps1` | va.sh on Linux |
 | Boot text: "OpenVALive" and its version (`V_0.0.03`) in orange; the CONTROL MAP (Bluetooth held) shows them too | host test builds it |
 

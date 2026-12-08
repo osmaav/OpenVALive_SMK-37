@@ -29,10 +29,11 @@ static uint32_t smk_key_layer(uint32_t k);
 #define APP_KEY_LAYER(k) smk_key_layer(k)
 /* the keyboard drawn on the screen while a layer button is held: the 37 keys from C3 */
 static int32_t smk_screen_key(uint32_t i);
-#define APP_DELAY_LEN 16032u                    /* 352 samples (2.8 KB) off each delay for the SDK's heap, ~58 KB: the
+#define APP_DELAY_LEN 16008u                    /* 376 samples (3.0 KB) off each delay for the SDK's heap, ~58 KB: the
                                                  * MIDI update reads the update loader with it (18-19 Nov's 58 KB and
                                                  * 20 Nov's 56300 did; 55788 and 56556 stop at its first block; the
-                                                 * keyboard keeps playing); 63980 stayed on the logo. Delays: 0.364 s */
+                                                 * keyboard keeps playing); 63980 stayed on the logo. Delays: 0.363 s
+                                                 * (24 samples more since the .syx reader took RAM: 57612 -> 57804 B) */
 #define APP_SCREEN_KEYS 37u
 #define APP_SCREEN_FIRST 0u
 #define APP_SCREEN_KEY(i) smk_screen_key(i)
