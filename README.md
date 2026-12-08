@@ -21,7 +21,8 @@ Install from the browser: **[the web installer](https://tom-rfid.github.io/OpenV
 
 - **Record live, bar line to bar line**: LOOP REC (GLOBE tapped twice), GRAB (GLOBE held: keep what you just played),
   PUNCH (REC held), overdub (REC tapped). Step by step with diagrams and examples:
-  **[06 — Recording live](docs/_EN/06-recording-live.md)** · 🇫🇷 **[06 — Enregistrer en live](docs/_FR/06-enregistrer-en-live.md)**
+  **[06 — Recording live](docs/_EN/06-recording-live.md)** · 🇫🇷 **[06 — Enregistrer en live](docs/_FR/06-enregistrer-en-live.md)** ·
+  🇷🇺 **[06 — Запись вживую](docs/_RU/06-zapis-v-live.md)**
 - **Motion lanes**: ARP or REC held + K3..K6 records a knob's movement, four lanes a track.
 - **FX + keys 1–7** jump straight to a knob page; **NOTE REPEAT** (SEL) has MUTE OTHERS and UNMUTE ON BAR / LOOP;
   **PATCH** (HOME) the quick settings (MIDI clock, FULL MIDI, drum keys).
@@ -67,7 +68,8 @@ MODE held alone a moment shows the pads of the mode on the screen:
 <p align="center"><img src="docs/img/screen-pad-map.png" width="320" alt="The SMK-37's screen with MODE held: the PERFORM pads, each in its colour with its short name"></p>
 
 Every layer, the buttons, the set-up menus, the pads and the sounds:
-**[22 — At a glance](docs/_EN/22-screen-keyboard-and-menus.md)** · 🇫🇷 **[22 — Repères](docs/_FR/22-reperes-ecran-et-menus.md)**
+**[22 — At a glance](docs/_EN/22-screen-keyboard-and-menus.md)** · 🇫🇷 **[22 — Repères](docs/_FR/22-reperes-ecran-et-menus.md)** ·
+🇷🇺 **[22 — С одного взгляда](docs/_RU/22-ekran-klaviatura-i-menyu.md)**
 
 ## The OpenVALive family
 
@@ -99,19 +101,21 @@ va/              OpenVALive CORE, a git submodule pinned to one version (sh scri
 scripts/         va.sh / va.ps1 (the submodule), windows/ (FLASH-SMK37.bat, flash-smk37.ps1)
 recovery/        jieli-usbkey-unbrick (submodule): bring back a unit that no longer starts
 tests/           run_tests.sh: OpenVALive CORE's tests, then the SMK-37 host test
-docs/            _EN (English) and _FR (français)
+docs/            _EN (English), _FR (français) and _RU (русский)
 ```
 
 ## Documentation
 
-| | English | Français |
-|---|---|---|
-| Overview | [01](docs/_EN/01-overview.md) | [01](docs/_FR/01-presentation.md) |
-| The SMK-37: install, controls, MAP CONTROL, T-8, test plan, building | [02](docs/_EN/02-the-smk37.md) | [02](docs/_FR/02-le-smk37.md) |
-| The synth inside: how it is wired | [03](docs/_EN/03-the-synth-inside.md) | [03](docs/_FR/03-le-synthe-a-l-interieur.md) |
-| Rules: code, git, publishing | [18](docs/_EN/18-rules-git-and-publishing.md) | [18](docs/_FR/18-regles-git-et-publication.md) |
-| FM-1 ↔ SMK-37: the controls side by side | [21](docs/_EN/21-fm1-smk37-controls.md) | [21](docs/_FR/21-commandes-fm1-smk37.md) |
-| **At a glance: screen keyboard, help, menus, pads** | [22](docs/_EN/22-screen-keyboard-and-menus.md) | [22](docs/_FR/22-reperes-ecran-et-menus.md) |
+| | English | Français | Русский |
+|---|---|---|---|
+| Overview | [01](docs/_EN/01-overview.md) | [01](docs/_FR/01-presentation.md) | [01](docs/_RU/01-obzor.md) |
+| The SMK-37: install, controls, MAP CONTROL, T-8, test plan, building | [02](docs/_EN/02-the-smk37.md) | [02](docs/_FR/02-le-smk37.md) | [02](docs/_RU/02-smk37.md) |
+| Recording live, step by step | [06](docs/_EN/06-recording-live.md) | [06](docs/_FR/06-enregistrer-en-live.md) | [06](docs/_RU/06-zapis-v-live.md) |
+| The synth inside: how it is wired | [03](docs/_EN/03-the-synth-inside.md) | [03](docs/_FR/03-le-synthe-a-l-interieur.md) | [03](docs/_RU/03-sintez-vnutri.md) |
+| Rules: code, git, publishing | [18](docs/_EN/18-rules-git-and-publishing.md) | [18](docs/_FR/18-regles-git-et-publication.md) | [18](docs/_RU/18-pravila-git-i-publikaciya.md) |
+| FM-1 ↔ SMK-37: the controls side by side | [21](docs/_EN/21-fm1-smk37-controls.md) | [21](docs/_FR/21-commandes-fm1-smk37.md) | [21](docs/_RU/21-upravlenie-fm1-smk37.md) |
+| **At a glance: screen keyboard, help, menus, pads** | [22](docs/_EN/22-screen-keyboard-and-menus.md) | [22](docs/_FR/22-reperes-ecran-et-menus.md) | [22](docs/_RU/22-ekran-klaviatura-i-menyu.md) |
+| The SMK-37's memory: where everything is | [23](docs/_EN/23-flash-map.md) | [23](docs/_FR/23-carte-memoire.md) | [23](docs/_RU/23-karta-pamyati.md) |
 
 How the target is made: [targets/smk37/README.md](targets/smk37/README.md). State: [STATUS.md](STATUS.md) ·
 [CLAUDE.md](CLAUDE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md).

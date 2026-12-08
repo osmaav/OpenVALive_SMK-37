@@ -46,7 +46,8 @@ Actions > build > Run workflow with "release" ticked). A release pins a **tag** 
   through hooks (`APP_KEY_LAYER`, `APP_MAP_SLOTS`), defined here before including it.
 - The code rules (C99, float, no libc, no malloc, control rate, bit-identical refactors) are OpenVALive
   VirtualAnalog's CLAUDE.md. GPL code from `smk37_open` may be used **here** (never in OpenVALive CORE).
-- Docs: EN and FR together; only what is done or in progress; every "tested" says where.
+- Docs: EN, FR and RU together (`docs/_EN`, `docs/_FR`, `docs/_RU`); only what is done or in progress; every
+  "tested" says where. The Russian set translates the English one, same numbers and file order.
 - Rules for people, git and The Firmware Hub: `docs/_EN/18-rules-git-and-publishing.md`.
 - `docs/_*/21-…` (FM-1 ↔ SMK-37 controls) is a copy of OpenVALive CORE's doc 19: keep it the same. The FM-1 sets the
   common functions; a gesture the FM-1 cannot have is SMK-37 only, listed there, and told to Thomas.

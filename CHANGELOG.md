@@ -3,6 +3,12 @@
 
 # Next (dev)
 
+## 8 December 2026 — the documentation in Russian
+
+- `docs/_RU`: the eight documents translated (01, 02, 03, 06, 18, 21, 22, 23), same numbers and same content as
+  `docs/_EN`; the figures keep their English labels. The README's table and the docs rule (18) now list the Russian
+  set too.
+
 # v0.3.0 — 7 December 2026 (OpenVALive CORE v0.4.0)
 
 ## 7 December 2026 — 0.3.0: the live release

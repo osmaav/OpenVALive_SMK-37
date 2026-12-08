@@ -51,7 +51,7 @@ puis `main` fusionné dans `dev`.
 
 ## Docs
 
-- **Anglais et français ensemble** : `docs/_EN` et `docs/_FR`, mêmes numéros, même contenu.
+- **Anglais, français et russe ensemble** : `docs/_EN`, `docs/_FR` et `docs/_RU`, mêmes numéros, même contenu.
 - Le dépôt décrit ce qui est **fait ou en cours** ; les idées pas encore décidées restent en dehors.
 - Chaque « testé » dit où et comment. `STATUS.md` et `CHANGELOG.md` suivent le travail.
 

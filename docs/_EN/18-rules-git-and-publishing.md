@@ -47,7 +47,7 @@ back into `dev`.
 
 ## Docs
 
-- **English and French together**: `docs/_EN` and `docs/_FR`, same numbers, same content.
+- **English, French and Russian together**: `docs/_EN`, `docs/_FR` and `docs/_RU`, same numbers, same content.
 - The repository describes what is **done or in progress**; undecided ideas stay outside it.
 - Every "tested" says where and how. `STATUS.md` and `CHANGELOG.md` are updated with the work.
 
