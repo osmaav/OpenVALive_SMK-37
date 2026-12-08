@@ -5,6 +5,7 @@
 """OpenVALive for the SMK-37 Elite / Pro: build the firmware package (.fwsc), on Linux.
 
     python3 targets/smk37/build.py --model elite --smk37-open DIR --fm1-base DIR [--version 0.3.0] [--out DIR]
+        [--profile kids]   (a theme of OpenVALive CORE, va/profiles/: its sounds, boot picture and limits)
     python3 targets/smk37/build.py --check ...      the app's C through the host compiler only (no toolchain)
 
 It does what smk37_open's sdk/Build.ps1 does on Windows, with JieLi's Linux toolchain (JIELI_TOOLCHAIN, the
@@ -39,7 +40,9 @@ def run(cmd, **kw):
 
 AREA, ENTRY_POINT, APP_DATA = 0x4000, 0x02000120, 0x120
 FLASH_LIMIT, BT_SIZE, MIN_VM = 0xFF000, 4096, 32768
-FLASH_MAX_FOR_MIDI_UPDATE = 0x51000          # a bigger firmware cannot update itself over MIDI (27 Nov 2026)
+FLASH_MAX_FOR_MIDI_UPDATE = 0x73000          # tried on the keyboard (1-2 Dec 2026): 0x51000 .. 0x73000 update over MIDI,
+                                             # each from the one before and back: the whole room (VM_END - MIN_VM);
+                                             # the old stop at 0x52000 was SEQ + REC at power-on, not the size
 PUBLIC_CODE = 0x980F
 
 
@@ -269,13 +272,23 @@ def product_id(model, version):
     return f"SMK-37 {MODEL_NAME[model]}_037"
 
 
+def profile_flags(args):
+    """a theme (va/profiles/<name>/profile.h): its define for every unit; none: electro"""
+    if not args.profile:
+        return []
+    if not (REPO / "va/profiles" / args.profile / "profile.h").exists():
+        raise SystemExit(f"build: no theme '{args.profile}' in va/profiles/ (OpenVALive CORE)")
+    return [f"-DOLS_PROFILE_{args.profile.upper()}"]
+
+
 def check_host(args, gen):
     """the app's C with the host compiler, no toolchain: what CI's tests run (the board files need the chip's)"""
     cc = os.environ.get("CC", "cc")
     inc = [f"-I{p}" for p in includes(args.smk37_open, args.fm1_base, gen) if not str(p).endswith("libc")]
     for src in (HERE / "smk37_app.c", HERE / "smk37_sdk.c"):
         run([cc, "-std=gnu11", "-fsyntax-only", "-DFM1_HOST_TEST", "-Wall", "-Wno-unused-function",
-             "-Wno-unused-variable", "-Wno-unused-but-set-variable", "-Wno-missing-braces", *inc, str(src)])
+             "-Wno-unused-variable", "-Wno-unused-but-set-variable", "-Wno-missing-braces", *profile_flags(args), *inc,
+             str(src)])
     print("smk37: the app compiles (host check)")
 
 
@@ -286,7 +299,7 @@ def host_test(args, gen):
     exe = args.out / "smk37_host_test"
     args.out.mkdir(parents=True, exist_ok=True)
     run([cc, "-std=gnu11", "-O1", "-DFM1_HOST_TEST", "-Wall", "-Wno-unused-function", "-Wno-unused-parameter",
-         "-Werror", *inc, HERE / "tests/host_test.c", REPO / "va/app/ols_dsp.c", "-o", exe, "-lm"])
+         "-Werror", *profile_flags(args), *inc, HERE / "tests/host_test.c", REPO / "va/app/ols_dsp.c", "-o", exe, "-lm"])
     sys.stdout.write(run([exe]))
 
 
@@ -373,10 +386,10 @@ def build(args, gen):
     plugin, objcopy = tc / "pi32v2/bin/LLVMgold.so", tc / "common/bin/objcopy"
     if not clang.exists():
         raise SystemExit("build: JIELI_TOOLCHAIN must point at JieLi's Linux toolchain (fm1-base tools/get_toolchain.sh)")
-    sdk, out = args.smk37_open, args.out / args.model
+    sdk, out = args.smk37_open, args.out / (args.model + (f"-{args.profile}" if args.profile else ""))
     obj = out / "obj"
     obj.mkdir(parents=True, exist_ok=True)
-    flags = CFLAGS + [f"-DSMK37_MODEL_{args.model.upper()}=1", f"-DOLS_VERSION=\"{args.version}\""]
+    flags = CFLAGS + [f"-DSMK37_MODEL_{args.model.upper()}=1", f"-DOLS_VERSION=\"{args.version}\""] + profile_flags(args)
     if not args.bluetooth:
         flags.append("-DOLS_NO_BLUETOOTH=1")
     flags += [f"-I{p}" for p in includes(sdk, args.fm1_base, gen)]
@@ -389,11 +402,12 @@ def build(args, gen):
 
     product = product_id(args.model, args.version)
     digest = hashlib.sha256()                   # the build id: every source and header of ours, CORE's included
-    for src in [s for s, _, _ in sources(sdk)] + sorted(p for d in (HERE, REPO / "va/app", REPO / "va/core")
+    for src in [s for s, _, _ in sources(sdk)] + sorted(p for d in (HERE, REPO / "va/app", REPO / "va/core", REPO / "va/profiles")
                                                        for p in d.rglob("*") if p.suffix in (".c", ".h")
                                                        and "build" not in p.relative_to(d).parts):
         digest.update(src.read_bytes())
     digest.update(product.encode())
+    digest.update(args.profile.encode())        # each theme its own build id
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     digest.update(head.encode())                # every commit its own build id: the keyboard refuses the same one again
     ident = obj / "build_identity.c"
@@ -469,9 +483,9 @@ def build(args, gen):
     if image_size > FLASH_MAX_FOR_MIDI_UPDATE:
         flash_report(tc / "common/bin/objdump", elf, top=80)
         raise SystemExit(f"build: the flash image is {image_size} B ({image_size:#x}); it must stay within "
-                         f"{FLASH_MAX_FOR_MIDI_UPDATE:#x}: a firmware past it cannot update itself over MIDI (tried on "
-                         "the keyboard: 0x51000 updates, 0x52000 and 0x53000 stop when they read the update loader)")
-    name = f"openvalive-smk37-{args.model}-{args.version}.fwsc"
+                         f"{FLASH_MAX_FOR_MIDI_UPDATE:#x}, the biggest tried on the keyboard over MIDI")
+    theme = f"-{args.profile}" if args.profile else ""
+    name = f"openvalive-smk37-{args.model}{theme}-{args.version}.fwsc"
     (out / name).write_bytes(package)
     # the keyboard's firmware takes only a package it is told about (cmd 50: its build id): scripts/smk37_install.py
     (out / name).with_suffix(".build_id").write_text(digest.hexdigest() + "\n")
@@ -491,6 +505,7 @@ def main():
     ap.add_argument("--bluetooth", action="store_true",
                     help="link M-VAVE's Bluetooth stack (off by default: no_bluetooth.py leaves it out, ~180 KB)")
     ap.add_argument("--test", action="store_true", help="the host test (fake SDK and panel), no toolchain")
+    ap.add_argument("--profile", default="", help="a theme of OpenVALive CORE (va/profiles/<name>): kids ...")
     args = ap.parse_args()
     for p, what in ((args.smk37_open / "sdk/lib/libfm1_engine.a", "--smk37-open"),
                     (args.fm1_base / "include/plat.h", "--fm1-base")):

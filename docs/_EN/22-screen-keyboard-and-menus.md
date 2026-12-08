@@ -28,21 +28,21 @@ Holding a layer button shows its keys. The SMK-37 has 37 keys from C: the functi
 
 ### Tracks — NOTE REPEAT held
 
-The mutes act at once; the rest is valid on release (let NOTE REPEAT go first).
+The mutes and MO act at once; the rest is valid on release (let NOTE REPEAT go first). A track unmuted while playing blinks fast until it comes back.
 
 ![Tracks](../img/keys-sel.png)
 
 | Key | Function |
 |---|---|
-| **M1–M4** | Mute / unmute tracks 1 to 4 |
+| **M U T E** | Mute / unmute tracks 1 to 4 |
+| **MO** | MUTE OTHERS: the selected track alone; again: the mutes as they were |
 | **AV** | White key 6: A VOL, the levels brought together |
-| **QNT** | QUANTIZE |
-| **CKI** | CLOCK IN: follows the external MIDI clock |
-| **CKO** | CLOCK OUT: sends the MIDI clock |
+| **RO< RO>** | Rotate: the loop's notes moved left / right |
+| **REV** | Reverse: the loop backwards |
 | **E3–E5** (yellow) | Euclid 3, 4, 5 hits |
 | **E6–E8** | Euclid 6, 7, 8 hits |
-| **MID** | FULL MIDI mode (controller) |
 | **MA** | Black key 1: MUTE ALL, the four tracks |
+| **BAR / LP** | Black key 2: UNMUTE ON, a track unmuted comes back on the next bar (BAR) or at its loop's start (LP) |
 | **LE** (blue) | Black key 3: LOOP EDIT, at once (violet) |
 | **CLR** (red) | Black key 4: CLEAR TRACK, the selected track wiped |
 
@@ -71,18 +71,18 @@ In groups: time (loops, slicer, delay), the filters, the sound (drive, crush), t
 
 ### Scenes — BT held
 
-Valid on release. Recalled on the next bar while playing.
+Valid on release. Recalled on the next bar while playing (a cut or a cross-fade: XFADE). A scene keeps the tracks' sounds and mutes, not the loops; an empty one says EMPTY in red.
 
 ![Scenes](../img/keys-glo.png)
 
 | Key | Function |
 |---|---|
-| **SC1–SC8** | Recall scene 1 to 8 |
-| **SV1–SV8** (yellow) | Store scene 1 to 8 |
+| **LOAD 1–8** | Recall scene 1 to 8 |
+| **SAVE 1–8** (yellow) | Store scene 1 to 8 |
 
 ### Creative — ARP held
 
-Valid on release (let ARP go first).
+Valid on release (let ARP go first). ARP held + K1..K4 (encoders 3–6), the loop playing: MOTION REC.
 
 ![Creative](../img/keys-arp.png)
 
@@ -92,8 +92,6 @@ Valid on release (let ARP go first).
 | **HUM** | Humanize |
 | **FIL** | Fill |
 | **SMP** | Simplify |
-| **RO< RO>** | Rotate left / right |
-| **REV** | Reverse |
 | **T-1** (red) | Transpose −1 |
 | **T+1** (green) | Transpose +1 |
 | **EXP** | Expand |
@@ -102,10 +100,11 @@ Valid on release (let ARP go first).
 | **RAT** | Ratchet |
 | **O-** (red) | Octave − |
 | **O+** (green) | Octave + |
+| **MCL** (red) | Black key 1: MOTION CLEAR, at once |
 
 ### Home — PATCH held
 
-Valid on release. The set-up screens are blue.
+Valid on release. The set-up screens are blue; on the right the quick settings (lit when on).
 
 ![Home](../img/keys-home.png)
 
@@ -117,41 +116,47 @@ Valid on release. The set-up screens are blue.
 | **OPT** | White key 7: OPTION CONTROL |
 | **SND** | White key 8: SOUNDS |
 | **LE** | Black key 4: LOOP EDIT |
+| **CKI** | White key 12: CLOCK IN, follows the external MIDI clock |
+| **CKO** | White key 13: CLOCK OUT, sends the MIDI clock |
+| **MID** | White key 14: FULL MIDI mode (controller) |
+| **ORG / GM** | White keys 15 / 16: drum keys ORIGINAL / GM, kept at once |
 
 ### FX — FX held
 
-Valid on release.
+The pages at once (in their colours, the one shown lit); RST and PAN valid on release. FX tapped: the next page.
 
 ![FX](../img/keys-fx.png)
 
 | Key | Function |
 |---|---|
-| **RST** (red) | The line reset |
-| **ORG** | White key 6: drum keys ORIGINAL |
-| **GM** | White key 7: drum keys GM |
-| **PAN** | White key 14: the wheel pans (SMK-37 only) |
+| **SND MOO LIV** | Pages SOUND, MOOD, LIVE |
+| **SET USR** | Pages SETUP, USER |
+| **EQ** (orange) | Page EQ (DRUM EQ on a drum track) |
+| **DST** (green) | Page DIST (synth lines and A) |
+| **PAN** | Black key 1: the wheel pans (SMK-37 only) |
+| **RST** (red) | Black key 3: FX RESET, the line as made (effects off, unmuted, octave 0) |
 
 ### Save — PARA held
 
-Valid on release. SAVE alone saves nothing; ALL blinks when something is to be saved.
+Valid on release. Title "T1 SAVE SOUND" (the selected track). The live set also saves itself when stopped; ALL blinks when something is to be saved.
 
 ![Save](../img/keys-save.png)
 
 | Key | Function |
 |---|---|
-| **U1–U8** | Load USER sound 1 to 8 |
-| **SU1–SU8** | Store the track’s sound as USER 1 to 8 |
-| **ALL** | Black key 6 (between U8 and SU1): SAVE ALL, the whole live set |
+| **LOAD 1–8** | Load USER sound 1 to 8 on the track |
+| **SAVE 1–8** (yellow) | Store the track's sound as USER 1 to 8 |
+| **ALL** | Black key 6 (between LOAD 8 and SAVE 1): SAVE ALL, the whole live set at once |
 
 ### Rec — REC held
 
-Valid on release.
+Held, while playing: the first key starts the punch, they all play.
 
 ![Rec](../img/keys-rec.png)
 
 | Key | Function |
 |---|---|
-| **RST** | White key 1: RESET the track |
+| **PCH** (red) | Every key: PUNCH, the old loop goes quiet and what the playhead passes is replaced, until REC is let go |
 
 ## The buttons
 
@@ -164,9 +169,9 @@ Valid on release.
 | **HOME** | **PATCH** | panic | Home |
 | **SAVE** | **PARA** | nothing | Save |
 | **FX** | **FX** | next knob page | FX |
-| **EDIT** | **GLOBE** | CAPTURE (ENV undoes it) | EDIT + note: punch |
+| **EDIT** | **GLOBE** | LOOP REC (ENV undoes it) | EDIT held: GRAB |
 | **ENV / LFO** | **SCALE / CHORD** | UNDO / REDO | — |
-| **PLAY / REC** | **PLAY / REC** | transport / record | REC + white key 1: RESET the track |
+| **PLAY / REC** | **PLAY / REC** | transport / record | REC held + keys: PUNCH |
 | **OCT− / OCT+** | **OCT− / OCT+** | octave; family jump; loop ×2 / ÷2 | — |
 | **—** | **KNOB BANK** | SHIFT | SHIFT + K1–K4: LIVE page; SHIFT + SELECT: SOUND EDIT |
 | **—** | **FADER BANK** | faders: volumes → macros → USER | — |
@@ -181,7 +186,7 @@ On each, HOME (PATCH on the SMK-37) or the MENU row at the bottom goes back to t
 
 **Open:** PATCH + white key 7
 
-PLAY MODE (LIVE / FULL MIDI), DRUM KEYS, the D# / G# percussions, KEYS ON SCREEN, HELP AT START, the page a new sound brings on T1–T4 and A. SELECT picks the row, PRESET or ALGO changes the value, EDIT puts the default back.
+PLAY MODE (LIVE / FULL MIDI), DRUM KEYS, the D# / G# percussions, KEYS ON SCREEN, HELP AT START, QUANTIZE (OFF / 1/16 / AUTO) and QUANT FORCE (how far a take's notes go to the grid, 60 % by default), the page a new sound brings on T1–T4 and A. SELECT picks the row, PRESET or ALGO changes the value, EDIT puts the default back.
 
 <p><img src="../img/screen-option-1.png" width="240" alt="OPTION CONTROL"> <img src="../img/screen-option-2.png" width="240" alt="OPTION CONTROL"></p>
 
@@ -208,6 +213,14 @@ The notes of the track's loop: POS, LEN, VEL, NOTE. REC deletes the note, EDIT a
 The order of the knob pages in FX's turn (and which are in it), then what each knob of the LIVE, EQ and USER pages controls.
 
 <p><img src="../img/screen-map-1.png" width="240" alt="MAP CONTROL"> <img src="../img/screen-map-2.png" width="240" alt="MAP CONTROL"></p>
+
+### DIST
+
+**Open:** FX, after EQ (a synth line or A)
+
+The line's distortion, each track its own: K1 MODE (TUBE soft, HARD clip, FOLD wavefolder), K2 DRIVE, K3 CRUSH, K4 VOLUME. With DRIVE at 0 the mode changes nothing.
+
+<p><img src="../img/screen-dist.png" width="240" alt="DIST"></p>
 
 ### SOUND EDIT
 
@@ -247,7 +260,7 @@ MODE held alone a moment: the mode’s pads on the screen, in place of the scope
 
 ### DRUMS
 
-The pads' own drum kit, out on MIDI channel 10. REC held: the 5 kits on the first 5 pads, REC + pad takes one. Pressing harder makes a roll: 1/8, then 1/16, then 1/32, a step every 1/4 s.
+The pads' own drum kit, out on MIDI channel 10. REC held: the 7 kits on the 7 top pads, REC + pad takes one. Pressing harder makes a roll: 1/8, then 1/16, then 1/32, a step every 1/4 s.
 
 ![DRUMS](../img/pads-drums.png)
 
@@ -255,11 +268,11 @@ The pads' own drum kit, out on MIDI channel 10. REC held: the 5 kits on the firs
 
 ### PERFORM
 
-LIVE 1: the default, in mint (the live colour). SEQ's effects on the pads, by colour: on top the time ones (cyan loops blinking at their length, violet slicer, yellow delay), below the filters (orange), crush (yellow), the cuts (red) and OFF. DRIVE and DRUMS ONLY stay on the keys. Pressure on a held filter, delay or crush: 40 to 100 %. The bottom right pad (green) goes to LIVE 2.
+LIVE 1: the default, in mint (the live colour). SEQ's effects on the pads, by colour: on top the time ones (cyan loops blinking at their length, violet slicer, yellow delay), below the filters (orange), crush (yellow), the cuts (red), LOOP EDIT (violet, in ALL OUT's place) and OFF. DRIVE and DRUMS ONLY stay on the keys. Pressure on a held filter, delay or crush: 40 to 100 %. The bottom right pad (green) goes to LIVE 2.
 
 ![PERFORM](../img/pads-perform.png)
 
-**L1** Loop 1 bar, **L2** Loop 1/2, **L4** Loop 1/4, **L8** Loop 1/8, **L16** Loop 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filter shut, **FL+** Filter open, **CRU** Crush, **BRK** Break, **SOL** Solo, **OUT** All out, **OFF** Every effect off.
+**L1** Loop 1 bar, **L2** Loop 1/2, **L4** Loop 1/4, **L8** Loop 1/8, **L16** Loop 1/16, **SLC** Slicer, **DLY** Delay, **FL-** Filter shut, **FL+** Filter open, **CRU** Crush, **BRK** Break, **SOL** Solo, **LED** Loop edit: the selected track's notes (the pad again closes it), **OFF** Every effect off.
 
 ### LIVE 2
 

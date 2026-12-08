@@ -1,0 +1,369 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     OpenVALive for the SMK-37: the browser installer (Web MIDI). smk37web.js arms the keyboard and fm1-base's
+     fm1ota.js (MPL-2.0) does the update, as scripts/smk37_install.py and fm1_install.py do on the command line. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVALive SMK-37: install from the browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0e11;--panel:#16171c;--line:#26272e;--text:#e8e5dc;--dim:#9a978f;--mint:#5ac8a0;--pink:#ff78be;--violet:#9678ff;--yellow:#ffd628;--red:#ff463c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 Barlow,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+header{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:28px}
+header a.home{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:700 20px/1 "Barlow Condensed",sans-serif}
+header img{height:40px;width:auto}
+.lang button{font:600 15px/1 "Barlow Condensed",sans-serif;background:transparent;color:var(--dim);border:1px solid var(--line);padding:7px 11px;cursor:pointer}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}
+.lang button[aria-pressed=true]{background:var(--text);color:var(--ink);border-color:var(--text)}
+h1{font:700 44px/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.lead{color:var(--dim);margin:0 0 8px;max-width:62ch}
+.test{border-left:3px solid var(--yellow);padding:6px 12px;margin:18px 0 26px;color:var(--text);background:#1b1a14}
+section{border-top:1px solid var(--line);padding:22px 0 8px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+section .n{font:700 30px/1 "Barlow Condensed",sans-serif;color:var(--sc)}
+section h2{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:2px 0 8px}
+section > div{grid-column:2}
+button.act{font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;padding:12px 20px;border-radius:8px;border:2px solid var(--sc);background:var(--sc);color:var(--ink);cursor:pointer}
+button.act:disabled{background:transparent;color:var(--dim);border-color:var(--line);cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.dev{margin-top:12px;font-size:15px;color:var(--dim)}
+.dev b{color:var(--text)}
+.pkgs{display:grid;gap:8px;margin:4px 0 10px}
+.pkgs label{display:flex;gap:10px;align-items:baseline;background:var(--panel);border-radius:8px;padding:10px 12px;cursor:pointer}
+.pkgs label small{color:var(--dim)}
+.file{font-size:15px;color:var(--dim)}
+.file input{color:var(--text);margin-top:6px;max-width:100%}
+.stages{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px;padding:0;list-style:none}
+.stages li{font:600 14px/1 "Barlow Condensed",sans-serif;padding:6px 10px;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
+.stages li.on{border-color:var(--yellow);color:var(--yellow)}
+.stages li.ok{border-color:var(--mint);background:var(--mint);color:var(--ink)}
+progress{width:100%;height:10px;accent-color:var(--mint)}
+.status{min-height:1.5em;margin:8px 0}
+.status.err{color:var(--red)}.status.good{color:var(--mint)}
+details{margin-top:10px;font-size:14px}
+details pre{background:var(--panel);border-radius:8px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap;font-size:12px}
+.small{font-size:14px;color:var(--dim)}
+.port{margin-top:10px}
+.port select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px}
+.keep{margin:22px 0 0;font-size:15px;color:var(--dim)}
+.keep b{color:var(--text)}
+.help{border:2px solid #e8742a;border-radius:10px;margin-top:34px;padding:4px 16px 6px;font-size:15px;color:var(--dim)}
+.help h2{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:#e8742a;margin:14px 0 6px}
+.help b{color:var(--text)}
+a{color:var(--mint)}
+@media (max-width:520px){h1{font-size:34px}section{grid-template-columns:30px 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="home" href="../"><img src="../logo.png" alt="">OpenVALive SMK-37</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
+</header>
+
+<h1 data-t="title">Install from the browser</h1>
+<p class="lead" data-t="lead">Connect the SMK-37 by USB, open this page in Chrome or Edge, and install OpenVALive without a script. Close any other app using the keyboard's MIDI port first (M-VAVE's app, a DAW).</p>
+
+<section style="--sc:var(--violet)">
+  <span class="n">1</span>
+  <div>
+    <h2 data-t="s1">Connect the keyboard</h2>
+    <button class="act" id="conn" type="button" data-t="conn">Connect</button>
+    <p class="dev" id="dev" aria-live="polite"></p>
+    <div class="port" id="portbox" hidden>
+      <label><span data-t="pickport">Not found under a usual port name. Pick the keyboard's port:</span><br>
+        <select id="ports"></select></label>
+      <button class="act" id="portgo" type="button" data-t="portgo" style="--sc:var(--violet);margin-top:8px">Use this port</button>
+    </div>
+  </div>
+</section>
+
+<section style="--sc:var(--pink)">
+  <span class="n">2</span>
+  <div>
+    <h2 data-t="s2">Choose the firmware</h2>
+    <div class="pkgs" id="pkgs"></div>
+    <p class="file"><span data-t="file">Or a file from your computer: the zip from GitHub, or a .fwsc with its .build_id.</span><br>
+      <input id="file" type="file" accept=".zip,.fwsc,.build_id" multiple></p>
+  </div>
+</section>
+
+<section style="--sc:var(--mint)">
+  <span class="n">3</span>
+  <div>
+    <h2 data-t="s3">Install</h2>
+    <button class="act" id="go" type="button" disabled data-t="go">Install</button>
+    <ol class="stages" id="stages">
+      <li data-k="verify" data-t="st_verify">Check</li><li data-k="loader" data-t="st_loader">Update mode</li>
+      <li data-k="write" data-t="st_write">Write</li><li data-k="reboot" data-t="st_reboot">Restart</li><li data-k="done" data-t="st_done">Done</li>
+    </ol>
+    <progress id="bar" max="100" value="0"></progress>
+    <p class="status" id="status" aria-live="polite"></p>
+    <details><summary data-t="log">Log</summary><pre id="log"></pre>
+      <button class="act" id="copy" type="button" data-t="copy" style="--sc:var(--line);color:var(--text);font-size:15px;padding:8px 12px">Copy the log</button></details>
+  </div>
+</section>
+
+<p class="keep" data-t="h2"><b>Keep the keyboard plugged in</b> and the page open until it says Done (about a minute).</p>
+
+<div class="help">
+  <h2 data-t="rescueh">Only if something does not work</h2>
+  <p data-t="h1"><b>If it stops part way:</b> unplug and plug the USB cable back, then press Install again: the keyboard stays in update mode and the install goes on.</p>
+  <p data-t="test"></p>
+  <p data-t="h3"><b>If the keyboard does not start any more:</b> FLASH-SMK37.bat from the zip, or M-Flasher (restore your backup).</p>
+</div>
+</main>
+
+<script type="module">
+import { SmkUpdater, packagesOf, smkPackage } from "./smk37web.js";
+import { ufwEntries } from "./fm1pkg.js";
+
+const TEXT = {
+  en: {
+    title: "Install from the browser",
+    lead: "Connect the SMK-37 by USB, open this page in Chrome or Edge, and install OpenVALive without a script. Close any other app using the keyboard's MIDI port first (M-VAVE's app, a DAW).",
+    test: "<b>Another way:</b> FLASH-SMK37.bat, in the release zip, does the same update from Windows. M-Flasher (backup, restore): OPTION CONTROL → M-FLASHER MODE.",
+    rescueh: "Only if something does not work",
+    s1: "Connect the keyboard", conn: "Connect", s2: "Choose the firmware", s3: "Install", go: "Install",
+    file: "Or a file from your computer: the zip from GitHub, or a .fwsc with its .build_id.",
+    pickport: "Not found under a usual port name. Pick the keyboard's port:", portgo: "Use this port",
+    st_verify: "Check", st_loader: "Update mode", st_write: "Write", st_reboot: "Restart", st_done: "Done",
+    log: "Log", copy: "Copy the log", copied: "Copied",
+    h1: "<b>If it stops part way:</b> unplug and plug the USB cable back, then press Install again: the keyboard stays in update mode and the install goes on.",
+    h2: "<b>Keep the keyboard plugged in</b> and the page open until it says Done (about a minute).",
+    h3: "<b>If the keyboard does not start any more:</b> FLASH-SMK37.bat from the zip, or M-Flasher (restore your backup).",
+    nomidi: "This browser has no Web MIDI: open the page in Chrome or Edge.",
+    denied: "MIDI access was not allowed. Allow MIDI (SysEx) for this site in the address bar, then try again.",
+    looking: "Looking for the keyboard…", found: (t, k) => `Found: <b>${t}</b> (${k})`, kOpen: "OpenVALive or another open firmware",
+    kStock: "M-VAVE's firmware", kLoader: "in update mode: press Install to finish", notfound: "No SMK-37 answered.",
+    noPkgs: "No firmware on this page yet: pick a file below.", forModel: (m) => `for the SMK-37 ${m}`,
+    confirm: (p, d) => `Install ${p} on ${d}? Keep the keyboard plugged in until it says Done.`,
+    again: "The keyboard already runs this very build. Install it again anyway? (It may refuse it: then nothing is written.)",
+    start: "Switching to update mode…", verify: "Checking the package…", loader: "Waiting for the update loader…",
+    write: "Writing…", reboot: "Restarting…", done: (t) => `Done: the keyboard runs ${t}.`, resumed: "Done: the install went on and finished.",
+    leave: "An install is running: leaving the page stops it.",
+    err: {
+      notfound: "The keyboard was not found. Check the USB cable (a data cable) and that no other app uses its MIDI port.",
+      model: "This package is for the other model (Pro / Elite). Pick the one for your keyboard.",
+      stopped: "The keyboard stopped answering. Unplug and plug it back, then press Install again.",
+      lost: "The keyboard was disconnected. Plug it back and press Install again: the install goes on.",
+      noloader: "The update loader did not appear. Unplug and plug the keyboard back, then press Install again.",
+      noreturn: "The keyboard did not come back after the update. Switch it off and on.",
+      mismatch: "Written, but the keyboard reports another firmware. Send the log.",
+      busy: "The keyboard is busy with another update. Switch it off and on, then install again.",
+      same: "Nothing was written: the keyboard already runs this build.",
+      badpkg: "This file is not an SMK-37 package with its build id.",
+    },
+  },
+  fr: {
+    title: "Installer depuis le navigateur",
+    lead: "Branche le SMK-37 en USB, ouvre cette page dans Chrome ou Edge, et installe OpenVALive sans script. Ferme d'abord toute autre appli qui utilise le port MIDI du clavier (l'appli M-VAVE, un DAW).",
+    test: "<b>Autre moyen :</b> FLASH-SMK37.bat, dans le zip de la release, fait la même mise à jour depuis Windows. M-Flasher (sauvegarde, restauration) : OPTION CONTROL → M-FLASHER MODE.",
+    rescueh: "Seulement si ça ne marche pas",
+    s1: "Connecter le clavier", conn: "Connecter", s2: "Choisir le firmware", s3: "Installer", go: "Installer",
+    file: "Ou un fichier de ton ordinateur : le zip de GitHub, ou un .fwsc avec son .build_id.",
+    pickport: "Pas trouvé sous un nom de port habituel. Choisis le port du clavier :", portgo: "Utiliser ce port",
+    st_verify: "Vérification", st_loader: "Mode mise à jour", st_write: "Écriture", st_reboot: "Redémarrage", st_done: "Terminé",
+    log: "Journal", copy: "Copier le journal", copied: "Copié",
+    h1: "<b>Si ça s'arrête en route :</b> débranche et rebranche le câble USB, puis appuie de nouveau sur Installer : le clavier reste en mode mise à jour et l'installation reprend.",
+    h2: "<b>Laisse le clavier branché</b> et la page ouverte jusqu'à « Terminé » (environ une minute).",
+    h3: "<b>Si le clavier ne démarre plus :</b> FLASH-SMK37.bat du zip, ou M-Flasher (restaure ta sauvegarde).",
+    nomidi: "Ce navigateur n'a pas Web MIDI : ouvre la page dans Chrome ou Edge.",
+    denied: "L'accès MIDI n'a pas été autorisé. Autorise le MIDI (SysEx) pour ce site dans la barre d'adresse, puis réessaie.",
+    looking: "Recherche du clavier…", found: (t, k) => `Trouvé : <b>${t}</b> (${k})`, kOpen: "OpenVALive ou un autre firmware ouvert",
+    kStock: "le firmware M-VAVE", kLoader: "en mode mise à jour : appuie sur Installer pour finir", notfound: "Aucun SMK-37 n'a répondu.",
+    noPkgs: "Pas encore de firmware sur cette page : choisis un fichier ci-dessous.", forModel: (m) => `pour le SMK-37 ${m}`,
+    confirm: (p, d) => `Installer ${p} sur ${d} ? Laisse le clavier branché jusqu'à « Terminé ».`,
+    again: "Le clavier a déjà exactement ce build. L'installer quand même ? (Il peut le refuser : rien n'est alors écrit.)",
+    start: "Passage en mode mise à jour…", verify: "Vérification du paquet…", loader: "Attente du chargeur de mise à jour…",
+    write: "Écriture…", reboot: "Redémarrage…", done: (t) => `Terminé : le clavier a ${t}.`, resumed: "Terminé : l'installation a repris et s'est finie.",
+    leave: "Une installation est en cours : quitter la page l'arrête.",
+    err: {
+      notfound: "Clavier introuvable. Vérifie le câble USB (un câble de données) et qu'aucune autre appli n'utilise son port MIDI.",
+      model: "Ce paquet est pour l'autre modèle (Pro / Elite). Choisis celui de ton clavier.",
+      stopped: "Le clavier a cessé de répondre. Débranche-le et rebranche-le, puis appuie de nouveau sur Installer.",
+      lost: "Le clavier a été déconnecté. Rebranche-le et appuie de nouveau sur Installer : l'installation reprend.",
+      noloader: "Le chargeur de mise à jour n'est pas apparu. Débranche et rebranche le clavier, puis appuie de nouveau sur Installer.",
+      noreturn: "Le clavier n'est pas revenu après la mise à jour. Éteins-le et rallume-le.",
+      mismatch: "Écrit, mais le clavier annonce un autre firmware. Envoie le journal.",
+      busy: "Le clavier est occupé par une autre mise à jour. Éteins-le et rallume-le, puis réinstalle.",
+      same: "Rien n'a été écrit : le clavier a déjà ce build.",
+      badpkg: "Ce fichier n'est pas un paquet SMK-37 avec son build id.",
+    },
+  },
+};
+let lang = /^fr\b/i.test(navigator.language) ? "fr" : "en";
+try { lang = localStorage.getItem("ova-lang") || lang; } catch (_) {}
+const asked = /[?&]l=(en|fr)\b/.exec(location.search);   /* the site's EN / FR page links with ?l= */
+if (asked) { lang = asked[1]; }
+const $ = (id) => document.getElementById(id);
+const t = (k) => TEXT[lang][k];
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = t(el.dataset.t); if (typeof v === "string") el.innerHTML = v; });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  showPkgs();
+  if (device) showDevice();
+}
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+  lang = b.dataset.l; try { localStorage.setItem("ova-lang", lang); } catch (_) {}
+  applyLang();
+}));
+
+const LOG = [];
+function log(line) { LOG.push(line); $("log").textContent = LOG.join("\n"); }
+function status(text, kind = "") { $("status").innerHTML = text; $("status").className = "status " + kind; }
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(LOG.join("\n")); $("copy").textContent = t("copied"); } catch (_) {} });
+
+let midi = null, device = null, writing = false, picked = new Set();
+let packages = [], chosen = null;
+window.addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault(); e.returnValue = t("leave"); } });
+
+async function access() {
+  if (midi) return midi;
+  if (!navigator.requestMIDIAccess) throw Object.assign(new Error("nomidi"), { ui: "nomidi" });
+  try { midi = await navigator.requestMIDIAccess({ sysex: true }); }
+  catch (e) { throw Object.assign(new Error("denied"), { ui: "denied" }); }
+  return midi;
+}
+const updater = () => { const up = new SmkUpdater(midi, log); picked.forEach((n) => up.allow(n)); return up; };
+const modelOf = (text) => (/Pro/.test(text) ? "Pro" : /Elite/.test(text) ? "Elite" : null);
+
+function showDevice() {
+  const id = device;
+  const kind = /^ota-/i.test(id.model) ? t("kLoader") : /^SMK-37 (Pro|Elite)_\d+$|_OPEN_/.test(id.text) ? t("kOpen") : t("kStock");
+  $("dev").innerHTML = t("found")(id.text, kind);
+}
+
+async function connect(only) {
+  status(t("looking"));
+  try { await access(); } catch (e) { status(t(e.ui || "denied"), "err"); return; }
+  const up = updater();
+  const id = only ? await up.probe(only) : await (async () => { const d = await up.findAny(null); if (d) d.link.close(); return d && d.id; })();
+  if (!id) {
+    status(t("notfound"), "err");
+    const names = up.ports();
+    $("ports").innerHTML = names.map((n) => `<option>${n.replace(/</g, "&lt;")}</option>`).join("");
+    $("portbox").hidden = !names.length;
+    return;
+  }
+  if (only) picked.add(only);
+  $("portbox").hidden = true;
+  device = id;
+  log(`connected: ${id.text}`);
+  status("");
+  showDevice();
+  const m = modelOf(id.text);
+  if (m && (!chosen || modelOf(chosen.product) !== m)) chosen = packages.find((p) => modelOf(p.product) === m) || chosen;
+  showPkgs();
+}
+$("conn").addEventListener("click", () => connect());
+$("portgo").addEventListener("click", () => connect($("ports").value));
+
+function showPkgs() {
+  const box = $("pkgs");
+  if (!packages.length) { box.innerHTML = `<p class="small">${t("noPkgs")}</p>`; updateGo(); return; }
+  const m = device && modelOf(device.text);
+  const list = m ? packages.filter((p) => modelOf(p.product) === m) : packages;
+  box.innerHTML = list.map((p, i) => `<label><input type="radio" name="pkg" value="${packages.indexOf(p)}"${p === chosen ? " checked" : ""}>
+    <span><b>${p.title || p.name}</b> <small>${t("forModel")(modelOf(p.product))}</small></span></label>`).join("");
+  box.querySelectorAll("input").forEach((r) => r.addEventListener("change", () => { chosen = packages[+r.value]; updateGo(); }));
+  updateGo();
+}
+function updateGo() { $("go").disabled = writing || !chosen; }
+
+/* the packages this page carries (firmware/firmware.json: [{ title, fwsc, build_id }]) */
+(async () => {
+  if (!navigator.requestMIDIAccess) status(t("nomidi"), "err");
+  try {
+    const list = await (await fetch("firmware/firmware.json", { cache: "no-cache" })).json();
+    for (const f of list) {
+      try {
+        const [raw, id] = await Promise.all([fetch("firmware/" + f.fwsc).then((r) => r.arrayBuffer()), fetch("firmware/" + f.build_id).then((r) => r.text())]);
+        packages.push(Object.assign(smkPackage(f.fwsc, new Uint8Array(raw), id), { title: f.title }));
+      } catch (e) { log(`firmware/${f.fwsc}: ${e.message}`); }
+    }
+  } catch (_) {}
+  chosen = chosen || packages[0] || null;
+  applyLang();
+})();
+
+$("file").addEventListener("change", async () => {
+  const files = [...$("file").files];
+  if (!files.length) return;
+  try {
+    const got = await packagesOf(files);
+    for (const p of got) { p.title = p.name; packages.push(p); }
+    const m = device && modelOf(device.text);
+    chosen = got.find((p) => !m || modelOf(p.product) === m) || got[0];
+    status("");
+    showPkgs();
+  } catch (e) { status(TEXT[lang].err[e.code] || e.message, "err"); log(String(e.message)); }
+});
+
+const ORDER = ["verify", "loader", "write", "reboot", "done"];
+function stage(k) {
+  const at = ORDER.indexOf(k);
+  if (at < 0) return;
+  document.querySelectorAll("#stages li").forEach((li) => {
+    const i = ORDER.indexOf(li.dataset.k);
+    li.className = i < at || (k === "done" && i === at) ? "ok" : i === at ? "on" : "";
+  });
+}
+
+$("go").addEventListener("click", async () => {
+  if (!chosen) return;
+  try { await access(); } catch (e) { status(t(e.ui || "denied"), "err"); return; }
+  const pkg = chosen;
+  if (!confirm(t("confirm")(pkg.title || pkg.name, device ? device.text : "SMK-37"))) return;
+  writing = true; updateGo(); $("conn").disabled = true;
+  $("bar").value = 0; stage("verify");
+  log(`install: ${pkg.name} (${pkg.product}), ${pkg.image.length} B`);
+  /* the share of the bar: the reads of step 1 (the head, the loader's head and body), then flash.bin twice
+     (compared, then written), as fm1-base's installer page counts them; held at 99 until the keyboard is back */
+  const ent = ufwEntries(pkg.image), fl = ent[0], ldr = ent[100];
+  const CHECK = 0x400 + 0x400 + (ldr ? ldr.len - 0x20 : 0);
+  const WRITE = fl && fl.len > 0x4000 ? 0x400 + 0x20 + fl.len + (fl.len - 0x4000) : pkg.image.length;
+  const total = CHECK + WRITE;
+  const step = (k, a, b, pct) => {
+    if (k !== "write" || pct == null) log(`${k} ${a ?? ""}`);
+    if (k === "start") status(t("start"));
+    if (k === "verify") { $("bar").value = (Math.min(b, CHECK) / total) * 100; status(t("verify")); }
+    if (k === "loader") { stage("loader"); status(t("loader")); }
+    if (k === "write") { stage("write"); status(t("write")); $("bar").value = Math.min(99, ((CHECK + (pct == null ? b : (pct / 100) * WRITE)) / total) * 100); }
+    if (k === "reboot") { stage("reboot"); status(t("reboot")); }
+    if (k === "done") { stage("done"); $("bar").value = 100; status(t("done")(a), "good"); }
+  };
+  const up = updater();
+  try {
+    const ota = await up.find((id) => /^ota-/i.test(id.model));
+    if (ota) {
+      ota.link.close();
+      log(`already in update mode: ${ota.id.text}`);
+      stage("write");
+      const done = await up.resume(pkg.image, step, pkg.product);
+      if (done) { stage("done"); $("bar").value = 100; status(t("resumed"), "good"); }
+      else status(TEXT[lang].err.stopped, "err");
+    } else {
+      await up.install(pkg.image, pkg.product, step, pkg.buildId, async () => confirm(t("again")));
+    }
+  } catch (e) {
+    status(TEXT[lang].err[e.code] || String(e.message), "err");
+    log(`error ${e.code || ""}: ${e.message}`);
+    if (e.code === "notfound") {
+      const names = up.ports();
+      $("ports").innerHTML = names.map((n) => `<option>${n.replace(/</g, "&lt;")}</option>`).join("");
+      $("portbox").hidden = !names.length;
+    }
+  }
+  picked = new Set([...picked, ...up.answered]);
+  writing = false; updateGo(); $("conn").disabled = false;
+});
+</script>
+</body>
+</html>

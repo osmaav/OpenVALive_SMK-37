@@ -1,0 +1,99 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='210' viewBox='0 0 760 210'>
+<rect width='760' height='210' fill='#ffffff'/>
+<text x='20.0' y='26.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='15' fill='#1d1d24' text-anchor='start' font-weight='bold'>A loop's "1" is at the left of its line</text>
+<text x='98.0' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='end'>bars</text>
+<line x1='110.0' y1='56.0' x2='110.0' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='138.6' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>1</text>
+<line x1='124.3' y1='59.0' x2='124.3' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='138.6' y1='59.0' x2='138.6' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='153.0' y1='59.0' x2='153.0' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='167.3' y1='56.0' x2='167.3' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='195.9' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>2</text>
+<line x1='181.6' y1='59.0' x2='181.6' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='195.9' y1='59.0' x2='195.9' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='210.2' y1='59.0' x2='210.2' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='224.5' y1='56.0' x2='224.5' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='253.2' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>3</text>
+<line x1='238.9' y1='59.0' x2='238.9' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='253.2' y1='59.0' x2='253.2' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='267.5' y1='59.0' x2='267.5' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='281.8' y1='56.0' x2='281.8' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='310.5' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>4</text>
+<line x1='296.1' y1='59.0' x2='296.1' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='310.5' y1='59.0' x2='310.5' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='324.8' y1='59.0' x2='324.8' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='339.1' y1='56.0' x2='339.1' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='367.7' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>5</text>
+<line x1='353.4' y1='59.0' x2='353.4' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='367.7' y1='59.0' x2='367.7' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='382.0' y1='59.0' x2='382.0' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='396.4' y1='56.0' x2='396.4' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='425.0' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>6</text>
+<line x1='410.7' y1='59.0' x2='410.7' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='425.0' y1='59.0' x2='425.0' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='439.3' y1='59.0' x2='439.3' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='453.6' y1='56.0' x2='453.6' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='482.3' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>7</text>
+<line x1='468.0' y1='59.0' x2='468.0' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='482.3' y1='59.0' x2='482.3' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='496.6' y1='59.0' x2='496.6' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='510.9' y1='56.0' x2='510.9' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='539.5' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>8</text>
+<line x1='525.2' y1='59.0' x2='525.2' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='539.5' y1='59.0' x2='539.5' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='553.9' y1='59.0' x2='553.9' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='568.2' y1='56.0' x2='568.2' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='596.8' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>9</text>
+<line x1='582.5' y1='59.0' x2='582.5' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='596.8' y1='59.0' x2='596.8' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='611.1' y1='59.0' x2='611.1' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='625.5' y1='56.0' x2='625.5' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='654.1' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>10</text>
+<line x1='639.8' y1='59.0' x2='639.8' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='654.1' y1='59.0' x2='654.1' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='668.4' y1='59.0' x2='668.4' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='682.7' y1='56.0' x2='682.7' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<text x='711.4' y='66.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='middle'>11</text>
+<line x1='697.0' y1='59.0' x2='697.0' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='711.4' y1='59.0' x2='711.4' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='725.7' y1='59.0' x2='725.7' y2='65.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='740.0' y1='56.0' x2='740.0' y2='68.0' stroke='#1d1d24' stroke-width='1.5'/>
+<line x1='110.0' y1='62.0' x2='740.0' y2='62.0' stroke='#c9c9d4' stroke-width='1'/>
+<line x1='110.0' y1='70.0' x2='110.0' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='167.3' y1='70.0' x2='167.3' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='224.5' y1='70.0' x2='224.5' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='281.8' y1='70.0' x2='281.8' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='339.1' y1='70.0' x2='339.1' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='396.4' y1='70.0' x2='396.4' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='453.6' y1='70.0' x2='453.6' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='510.9' y1='70.0' x2='510.9' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='568.2' y1='70.0' x2='568.2' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='625.5' y1='70.0' x2='625.5' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='682.7' y1='70.0' x2='682.7' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<line x1='740.0' y1='70.0' x2='740.0' y2='120.0' stroke='#c9c9d4' stroke-width='1' stroke-dasharray='3,3'/>
+<text x='98.0' y='100.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='end'>take</text>
+<rect x='339.1' y='89.0' width='171.8' height='22.0' rx='3' fill='#1f9d55' stroke='none' fill-opacity='0.85'/>
+<text x='425.0' y='104.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#ffffff' text-anchor='middle' font-weight='bold'>3 bars from bar 5</text>
+<rect x='510.9' y='89.0' width='171.8' height='22.0' rx='3' fill='#5ac8a0' stroke='none' fill-opacity='0.9'/>
+<rect x='682.7' y='89.0' width='57.3' height='22.0' rx='3' fill='#5ac8a0' stroke='none' fill-opacity='0.9'/>
+<text x='98.0' y='160.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='12' fill='#6b6b78' text-anchor='end'>screen</text>
+<rect x='110.0' y='140.0' width='360.0' height='40.0' rx='4' fill='#16161c' stroke='none' fill-opacity='1.0'/>
+<line x1='110.0' y1='140.0' x2='110.0' y2='180.0' stroke='#44444f' stroke-width='1'/>
+<text x='116.0' y='154.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#bbbbcc' text-anchor='start'>1</text>
+<line x1='230.0' y1='140.0' x2='230.0' y2='180.0' stroke='#44444f' stroke-width='1'/>
+<text x='236.0' y='154.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#bbbbcc' text-anchor='start'>2</text>
+<line x1='350.0' y1='140.0' x2='350.0' y2='180.0' stroke='#44444f' stroke-width='1'/>
+<text x='356.0' y='154.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#bbbbcc' text-anchor='start'>3</text>
+<rect x='116.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='146.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='170.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='206.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='254.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='290.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='326.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='386.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<rect x='422.0' y='162.0' width='10.0' height='5.0' rx='1' fill='#e8a317' stroke='none' fill-opacity='1.0'/>
+<text x='484.0' y='156.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#1d1d24' text-anchor='start'>bar 5 at the left: the first notes you played</text>
+<text x='484.0' y='172.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#6b6b78' text-anchor='start'>the playhead starts there each round</text>
+<text x='20.0' y='202.0' font-family='DejaVu Sans, Arial, sans-serif' font-size='11' fill='#6b6b78' text-anchor='start'>Wherever the take started, the loop starts at the left of the line; the empty tracks take its length and its "1".</text>
+</svg>

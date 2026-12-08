@@ -38,6 +38,15 @@ if [ -n "${FM1_BASE:-}" ] && [ -n "${SMK37_OPEN:-}" ]; then
         cat $B/smk37.log
         fail "SMK-37: host test"
     fi
+    for theme in kids; do                       # each theme of OpenVALive CORE (va/profiles/) in its own build
+        if python3 targets/smk37/build.py --test --profile $theme --smk37-open "$SMK37_OPEN" --fm1-base "$FM1_BASE" \
+             --out $B/smk37-$theme >$B/smk37-$theme.log 2>&1; then
+            pass "SMK-37 theme $theme: $(tail -1 $B/smk37-$theme.log | sed 's/smk37 host: //')"
+        else
+            cat $B/smk37-$theme.log
+            fail "SMK-37 theme $theme: host test"
+        fi
+    done
 else
     skip "SMK-37 host test (set SMK37_OPEN=path/to/smk37_open and FM1_BASE=path/to/fm1-base)"
 fi

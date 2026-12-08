@@ -1,10 +1,11 @@
 {
-  "what": "A live-first instrument for the SMK-37: four synth tracks with their own loops, Capture, undo, scenes and Morph, pressure pads for perform effects, faders and wheels you can assign, and MIDI out to a drum machine.",
+  "what": "A live-first instrument for the SMK-37: four synth and drum tracks with their own loops, recorded bar line to bar line (LOOP REC, GRAB, PUNCH, overdub), motion lanes, undo, scenes and Morph, pressure pads for perform effects, faders and wheels you can assign, and MIDI out to a drum machine. A Kids edition too.",
   "author": "Tom-Rfid",
   "kinds": [
     "groove"
   ],
   "color": "#FFB43C",
   "image": "docs/img/smk37-card.png",
-  "play": "https://tom-rfid.github.io/OpenVALive_SMK-37/"
+  "play": "https://tom-rfid.github.io/OpenVALive_SMK-37/",
+  "install": "https://tom-rfid.github.io/OpenVALive_SMK-37/install/"
 }

@@ -23,6 +23,11 @@ host test (47 checks); not yet run on a real SMK-37.**
   ([02 — test plan](docs/_EN/02-the-smk37.md#test-plan-the-elite-first)).
 - The render from flash during flash writes (saving, updating).
 
+## Branch evo (1 December 2026, a preview)
+
+CORE evo: DIST page, motion lanes, creative FORCE, MIDI clock kept and sent while stopped. SMK-37 host test 123 checks; CI build: heap 58188 B, flash image within 0x51000. **Not yet tried on
+the keyboard.** Preview: Releases, `preview-evo`.
+
 ## Decisions
 
 - Route C (17 Nov 2026): a GPL-3.0 target on M-VAVE's `smk37_open`, Elite and Pro, calibration protected.

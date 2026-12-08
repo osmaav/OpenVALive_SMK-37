@@ -45,13 +45,17 @@ jobs:
           bash "$HOME/fm1-base/tools/get_toolchain.sh"
           echo "JIELI_TOOLCHAIN=$HOME/.jieli/toolchain" >> "$GITHUB_ENV"
 
-      - name: Elite and Pro firmware
+      - name: Elite and Pro firmware (electro, then each theme of va/profiles/)
         run: |
           V="$(cat VERSION)"
           echo "VERSION=$V" >> "$GITHUB_ENV"
           for model in elite pro; do
             python3 targets/smk37/build.py --model $model --version "$V" \
               --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build
+            for theme in kids; do
+              python3 targets/smk37/build.py --model $model --version "$V" --profile $theme \
+                --smk37-open "$HOME/smk37_open" --fm1-base "$HOME/fm1-base" --out targets/smk37/build
+            done
           done
 
       - name: Collect the files
@@ -64,8 +68,19 @@ jobs:
               "targets/smk37/build/$model/openvalive-smk37-$model-$VERSION.build_id" scripts/smk37_install.py \
               "$HOME/fm1-base/tools/fm1_install.py" "$HOME/fm1-base/tools/fm1ports.py" \
               scripts/windows/flash-smk37.ps1 scripts/windows/FLASH-SMK37.bat scripts/windows/MFLASHER-SMK37.bat COPYING.md LICENSE
+            for theme in kids; do                 # a theme: its own zip, the same installers
+              T="$(echo ${theme:0:1} | tr a-z A-Z)${theme:1}"
+              F="openvalive-smk37-$model-$theme-$VERSION"
+              cp "targets/smk37/build/$model-$theme/$F.fwsc" dist/
+              zip -qj "dist/OpenVALive-SMK37-$M-$T-$VERSION.zip" "dist/$F.fwsc" "targets/smk37/build/$model-$theme/$F.build_id" \
+                scripts/smk37_install.py "$HOME/fm1-base/tools/fm1_install.py" "$HOME/fm1-base/tools/fm1ports.py" \
+                scripts/windows/flash-smk37.ps1 scripts/windows/FLASH-SMK37.bat scripts/windows/MFLASHER-SMK37.bat COPYING.md LICENSE
+            done
           done
           ls -la dist
+
+      - name: Browser installer against a simulated SMK-37
+        run: for model in Elite Pro; do node tests/web_install_test.mjs "dist/OpenVALive-SMK37-$model-$VERSION.zip"; done
 
       - uses: actions/upload-artifact@v4
         with:
@@ -78,8 +93,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION" \
-            --notes "Elite: OpenVALive-SMK37-Elite-$VERSION.zip, Pro: OpenVALive-SMK37-Pro-$VERSION.zip (Windows: FLASH-SMK37.bat). GPL-3.0 with smk37_open's linking exception; source: this tag. The synth: OpenVALive CORE $(git -C va describe --tags --always). Guide: docs/_EN/02-the-smk37.md"
+          # two releases: vX.Y.Z (OpenVALive) and vX.Y.Z-kids (OpenVALive Kids), each linking to the other
+          R="https://github.com/$GITHUB_REPOSITORY/releases/tag"
+          CORE="$(git -C va describe --tags --always)"
+          mkdir -p kids
+          mv dist/*-kids-* dist/*-Kids-* kids/
+          printf '%s\n' "**OpenVALive SMK-37 $VERSION.** Elite: \`OpenVALive-SMK37-Elite-$VERSION.zip\`, Pro: \`OpenVALive-SMK37-Pro-$VERSION.zip\` (Windows: FLASH-SMK37.bat), or the browser: https://tom-rfid.github.io/OpenVALive_SMK-37/install/ (Chrome / Edge)." "" \
+            "**The Kids edition** (its own logo, sounds and volume ceiling): [v$VERSION-kids]($R/v$VERSION-kids)." "" \
+            "What's new: CHANGELOG.md. Guide: docs/_EN/02-the-smk37.md; recording loops step by step: docs/_EN/06-recording-live.md (FR: docs/_FR/06-enregistrer-en-live.md). GPL-3.0 with smk37_open's linking exception; source: this tag. The synth: OpenVALive CORE $CORE." > notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION" --notes-file notes.md
+          printf '%s\n' "**OpenVALive SMK-37 $VERSION, Kids edition**: the same firmware with its own logo, sounds (Christmas, toys, animals) and a volume ceiling. Elite: \`OpenVALive-SMK37-Elite-Kids-$VERSION.zip\`, Pro: \`OpenVALive-SMK37-Pro-Kids-$VERSION.zip\` (Windows: FLASH-SMK37.bat), or the browser installer (choose a Kids package): https://tom-rfid.github.io/OpenVALive_SMK-37/install/" "" \
+            "**The normal edition**: [v$VERSION]($R/v$VERSION). GPL-3.0 with smk37_open's linking exception; source: this tag. The synth: OpenVALive CORE $CORE." > notes-kids.md
+          gh release create "v$VERSION-kids" kids/* --target "$GITHUB_SHA" --title "OpenVALive SMK-37 $VERSION Kids" --notes-file notes-kids.md --latest=false   # (the normal edition stays "Latest")
 
       - name: Rolling pre-release (Actions > build > Run workflow, "release" not ticked)
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.release }}

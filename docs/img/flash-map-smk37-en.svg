@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="900" height="1000" fill="#0d0e11"/>
+<text x="150" y="36" fill="#e8e5dc" font-size="22" font-weight="bold">SMK-37: the flash (1 MB)</text>
+<rect x="150" y="60.0" width="170" height="33.3" fill="#3c6eff" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="73.0" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x00000</text>
+<text x="336" y="74.7" fill="#ffffff" font-size="14" font-weight="bold">Boot head</text>
+<text x="336" y="91.7" fill="#9a978f" font-size="12">written by every update</text>
+<rect x="150" y="93.3" width="170" height="217.5" fill="#3c6eff" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="106.3" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x04000</text>
+<text x="336" y="200.1" fill="#ffffff" font-size="14" font-weight="bold">OpenVALive (the firmware)</text>
+<text x="336" y="217.1" fill="#9a978f" font-size="12">0.1.2 ends at 0x50000; tried up to 0x73000</text>
+<rect x="150" y="310.8" width="170" height="100.2" fill="#1d2b55" stroke="#0d0e11" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="140" y="323.8" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x50000</text>
+<text x="336" y="358.9" fill="#9fb4ff" font-size="14" font-weight="bold">VM today; the firmware's room to grow</text>
+<text x="336" y="375.9" fill="#9a978f" font-size="12">the VM starts where the firmware ends: it shrinks as the firmware grows (tried to 0x73000)</text>
+<rect x="150" y="411.0" width="170" height="33.3" fill="#5a4a12" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="424.0" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x73000</text>
+<text x="336" y="425.7" fill="#ffd628" font-size="14" font-weight="bold">VM: the SDK's records (32 KB at least)</text>
+<text x="336" y="442.7" fill="#9a978f" font-size="12">calibration copies 51–54 if any; its start follows the firmware's end</text>
+<rect x="150" y="444.3" width="170" height="33.3" fill="#7a1d1d" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="457.3" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x7B000</text>
+<text x="336" y="459.0" fill="#ffb0a8" font-size="14" font-weight="bold">BTIF: Bluetooth pairing</text>
+<text x="336" y="476.0" fill="#9a978f" font-size="12">never written (no Bluetooth)</text>
+<rect x="150" y="477.6" width="170" height="33.3" fill="#24252c" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="490.6" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x7C000</text>
+<text x="336" y="499.3" fill="#9a978f" font-size="14" font-weight="bold">not used by OpenVALive</text>
+<rect x="150" y="510.9" width="170" height="33.3" fill="#1f6e52" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="523.9" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x81000</text>
+<text x="336" y="525.6" fill="#d8fff0" font-size="14" font-weight="bold">OpenVALive's settings</text>
+<text x="336" y="542.6" fill="#9a978f" font-size="12">settings, 2 live sets, USER sounds, MAP: 2 copies each</text>
+<rect x="150" y="544.2" width="170" height="154.6" fill="#24252c" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="557.2" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x8B000</text>
+<text x="336" y="626.5" fill="#9a978f" font-size="14" font-weight="bold">not used by OpenVALive</text>
+<rect x="150" y="698.8" width="170" height="33.3" fill="#7a1d1d" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="711.8" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0xC1000</text>
+<text x="336" y="713.4" fill="#ffb0a8" font-size="14" font-weight="bold">factory calibration</text>
+<text x="336" y="730.4" fill="#9a978f" font-size="12">never written</text>
+<rect x="150" y="732.1" width="170" height="174.6" fill="#24252c" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="745.1" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0xC2000</text>
+<text x="336" y="824.4" fill="#9a978f" font-size="14" font-weight="bold">not used by OpenVALive</text>
+<rect x="150" y="906.7" width="170" height="33.3" fill="#7a1d1d" stroke="#0d0e11" stroke-width="1"/>
+<text x="140" y="919.7" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0xFF000</text>
+<text x="336" y="921.3" fill="#ffb0a8" font-size="14" font-weight="bold">key_mac</text>
+<text x="336" y="938.3" fill="#9a978f" font-size="12">never written</text>
+<text x="140" y="944.0" fill="#9a978f" font-size="12" text-anchor="end" font-family="DejaVu Sans Mono, monospace">0x100000</text>
+<rect x="40" y="961" width="14" height="14" fill="#3c6eff"/><text x="62" y="972" fill="#e8e5dc" font-size="13">rewritten by an update</text>
+<rect x="320" y="961" width="14" height="14" fill="#1f6e52"/><text x="342" y="972" fill="#e8e5dc" font-size="13">OpenVALive writes it (SAVE, settings)</text>
+<rect x="600" y="961" width="14" height="14" fill="#7a1d1d"/><text x="622" y="972" fill="#e8e5dc" font-size="13">never written</text>
+</svg>

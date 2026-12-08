@@ -36,9 +36,10 @@ Actions > build > Run workflow with "release" ticked). A release pins a **tag** 
 
 - **Never write the calibration** (factory `0xC1000`, VM records 51–54) **or the Bluetooth pairing**. Flash writes
   only through the SDK's `fm1_flash_*`, inside Open's project slots.
-- The SDK's heap stays between 57800 and 58600 bytes and the flash image within 0x51000, with no SEQ + REC at
-  power-on: past these the firmware cannot update itself over MIDI (FLASH-SMK37.bat; 55788 / 56556 B, 0x52000 and
-  0x53000, SEQ + REC all stopped it), 63980 B hung at boot. `build.py` checks the heap, the image size and the app
+- The SDK's heap stays between 57800 and 58600 bytes (55788 / 56556 B stopped the MIDI update, 63980 B hung at boot)
+  and nothing is checked at power-on (SEQ + REC there stopped the MIDI update; the chip's update mode is OPTION
+  CONTROL's M-FLASHER MODE, on demand). The flash image may grow to 0x73000: every size from 0x51000 to 0x73000
+  updated over MIDI (1-2 Dec 2026); the VM starts at its end, so a size change most likely empties the SDK's VM (doc 23). `build.py` checks the heap, the image size and the app
   image's limit; tune the heap with APP_DELAY_LEN (8 B a sample). Interrupts and the panel scan sit in internal RAM
   (checked). The whole story: the Project doc `flash-midi-smk37.md`.
 - Changes to the sound, the Live Core or the screens go to OpenVALive CORE; the app takes device specifics

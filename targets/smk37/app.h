@@ -26,6 +26,7 @@ static uint32_t smk_master_pct(void);
 #define APP_PRESET_NAME "PRESETS"
 #define APP_PERC_FIRST 0u       /* the drum keys' D# and G# from D#3: PERC 1..6 (OPTION CONTROL) */
 #define APP_PERC_COUNT 6u
+#define APP_UPDATE_MODE 1       /* OPTION CONTROL: M-FLASHER MODE (app_update_mode, smk37_app.c) */
 #ifdef OLS_NO_BLUETOOTH
 #define APP_SPLASH              /* the boot logo (va/app/src/splash.c): room for it without the Bluetooth stack */
 #endif
