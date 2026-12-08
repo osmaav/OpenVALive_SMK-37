@@ -4,7 +4,7 @@
 [`smk37_open`](https://github.com/m-vave/smk37_open). The app and the synth ([OpenVALive CORE](https://github.com/Tom-Rfid/OpenVALive_CORE),
 MIT, the `va/` submodule) are used as they are; fm1-base's files (MPL-2.0) keep their licence.
 
-**Status: builds in CI (Elite and Pro), host-tested (139 checks), not yet run on hardware.** User guide and test
+**Status: builds in CI (Elite and Pro), host-tested (161 checks), not yet run on hardware.** User guide and test
 plan: [docs/_EN/02-the-smk37.md](../../docs/_EN/02-the-smk37.md) · [docs/_FR/02-le-smk37.md](../../docs/_FR/02-le-smk37.md).
 
 ## How it is put together

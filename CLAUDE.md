@@ -9,7 +9,7 @@ this repository holds the SMK-37 target only. The FM-1 is OpenVALive_FM-1.
 ```bash
 git clone --recursive https://github.com/Tom-Rfid/OpenVALive_SMK-37   # or: sh scripts/va.sh init
 git clone https://github.com/m-vave/smk37_open ~/smk37_open && git -C ~/smk37_open checkout $(cat targets/smk37/SMK37_OPEN_COMMIT)
-FM1_BASE=~/fm1-base SMK37_OPEN=~/smk37_open sh tests/run_tests.sh    # VA tests + SMK-37 host test (139 checks)
+FM1_BASE=~/fm1-base SMK37_OPEN=~/smk37_open sh tests/run_tests.sh    # VA tests + SMK-37 host test (161 checks)
 python3 targets/smk37/build.py --model elite --smk37-open ~/smk37_open --fm1-base ~/fm1-base   # needs JIELI_TOOLCHAIN
 sh scripts/va.sh status | tags | update [BRANCH] | use REF | reset  # the va/ submodule (va.ps1 on Windows)
 ```
@@ -36,9 +36,10 @@ Actions > build > Run workflow with "release" ticked). A release pins a **tag** 
 
 - **Never write the calibration** (factory `0xC1000`, VM records 51–54) **or the Bluetooth pairing**. Flash writes
   only through the SDK's `fm1_flash_*`, inside Open's project slots.
-- The SDK's heap stays between 57800 and 58600 bytes and the flash image within 0x51000, with no SEQ + REC at
-  power-on: past these the firmware cannot update itself over MIDI (FLASH-SMK37.bat; 55788 / 56556 B, 0x52000 and
-  0x53000, SEQ + REC all stopped it), 63980 B hung at boot. `build.py` checks the heap, the image size and the app
+- The SDK's heap stays between 57800 and 58600 bytes (55788 / 56556 B stopped the MIDI update, 63980 B hung at boot)
+  and nothing is checked at power-on (SEQ + REC there stopped the MIDI update; the chip's update mode is OPTION
+  CONTROL's M-FLASHER MODE, on demand). The flash image may grow to 0x73000: every size from 0x51000 to 0x73000
+  updated over MIDI (1-2 Dec 2026); the VM starts at its end, so a size change most likely empties the SDK's VM (doc 23). `build.py` checks the heap, the image size and the app
   image's limit; tune the heap with APP_DELAY_LEN (8 B a sample). Interrupts and the panel scan sit in internal RAM
   (checked). The whole story: the Project doc `flash-midi-smk37.md`.
 - Changes to the sound, the Live Core or the screens go to OpenVALive CORE; the app takes device specifics
